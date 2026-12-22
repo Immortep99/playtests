@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playtests: Spiele im Browser</title>
+<meta name="description" content="Spiele direkt im Browser. Anklicken und losspielen, ohne Installation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Playtests: Spiele im Browser">
+<meta property="og:description" content="Anklicken und losspielen, ohne Installation.">
+<meta property="og:url" content="https://immortep99.github.io/playtests/">
+<meta property="og:image" content="https://immortep99.github.io/playtests/bilder/kante-party.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc83d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc83d'/%3E%3Cpath d='M10 6l16 10-16 10z' fill='%2317130c'/%3E%3C/svg%3E">
+<style>
+:root{--gelb:#ffc83d;--tinte:#17130c;--hell:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--gelb);color:var(--tinte);font:18px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px;padding:clamp(18px,3vh,34px) clamp(18px,3vw,48px) clamp(12px,2vh,22px)}
+h1{margin:0;font-size:clamp(44px,7vw,92px);line-height:1;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;font-size:clamp(17px,1.5vw,21px)}
+/* Kommt ein zweites Spiel dazu, stehen die Kacheln nebeneinander */
+main{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:clamp(12px,1.4vw,22px);padding:0 clamp(18px,3vw,48px) clamp(18px,3vw,48px)}
+.spiel{position:relative;display:flex;align-items:flex-end;min-height:min(520px,78vh);overflow:hidden;color:var(--hell);text-decoration:none;background:#10131a;isolation:isolate}
+.spiel:focus-visible{outline:5px solid var(--tinte);outline-offset:4px}
+.spiel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;animation:wechsel 24s infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.spiel img:nth-of-type(1){object-position:48% 60%}
+.spiel img:nth-of-type(2){animation-delay:6s}.spiel img:nth-of-type(3){animation-delay:12s}.spiel img:nth-of-type(4){animation-delay:18s}
+@keyframes wechsel{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
+.spiel img:first-of-type{animation-name:erstes}
+@keyframes erstes{0%,25%{opacity:1}29%,96%{opacity:0}100%{opacity:1}}
+.spiel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,15,.86),rgba(8,10,15,.5) 34%,transparent 66%)}
+.spiel:hover img{transform:scale(1.035)}
+.text{width:100%;padding:clamp(20px,3vw,44px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px}
+h2{margin:0 0 10px;font-size:clamp(64px,10vw,150px);line-height:.84;font-weight:700;letter-spacing:-.02em}
+.text p{margin:0;max-width:54ch;font-size:clamp(17px,1.4vw,20px)}
+.text .braucht{margin-top:8px;font-size:16px;color:#d5d8de}
+.los{flex:none;background:var(--gelb);color:var(--tinte);font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1;padding:20px 30px;display:flex;align-items:center;gap:14px;transition:padding .18s,background .18s}
+.los::before{content:"";border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:currentColor}
+.spiel:hover .los,.spiel:focus-visible .los{background:var(--hell);padding-right:46px}
+@media(prefers-reduced-motion:reduce){.spiel img{animation:none!important;transition:none}.spiel img:first-of-type{opacity:1}.spiel:hover img{transform:none}.los{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Playtests</h1><p>Spiel anklicken und direkt im Browser losspielen.</p></header>
+<main>
+
+<!-- Ein Spiel. Für ein weiteres diesen Block kopieren, Link, Bilder und Texte anpassen (vier Bilder, sonst stimmt der Wechsel nicht). -->
+<a class="spiel" href="../kante/">
+ <img src="bilder/kante-party.webp" alt="">
+ <img src="bilder/kante-nordlicht.webp" alt="">
+ <img src="bilder/kante-azul.webp" alt="">
+ <img src="bilder/kante-resonanz.webp" alt="">
+ <div class="text">
+  <div>
+   <h2>KANTE</h2>
+   <p>Surfe über Rampen, rase im Takt durch einen Tunnel oder renn gegen Freunde um die Wette.</p>
+   <p class="braucht">Mit Maus und Tastatur, am besten in Chrome oder Edge. Party für bis zu acht Leute.</p>
+  </div>
+  <span class="los">Spielen</span>
+ </div>
+</a>
+
+</main>
+</body>
+</html>
