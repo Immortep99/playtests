@@ -4,64 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playtests: Spiele im Browser</title>
-<meta name="description" content="Spiele direkt im Browser. Anklicken und losspielen, ohne Installation.">
+<meta name="description" content="Spiele direkt im Browser. Spiel wählen und losspielen, ohne Installation.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Playtests: Spiele im Browser">
-<meta property="og:description" content="Anklicken und losspielen, ohne Installation.">
+<meta property="og:description" content="Spiel wählen und losspielen, ohne Installation.">
 <meta property="og:url" content="https://immortep99.github.io/playtests/">
 <meta property="og:image" content="https://immortep99.github.io/playtests/bilder/kante-party.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc83d">
+<meta name="theme-color" content="#10131a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc83d'/%3E%3Cpath d='M10 6l16 10-16 10z' fill='%2317130c'/%3E%3C/svg%3E">
 <style>
-:root{--gelb:#ffc83d;--tinte:#17130c;--hell:#fff}
+:root{--gelb:#ffc83d;--tinte:#17130c;--hell:#fff;--akzent:#ffc83d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--gelb);color:var(--tinte);font:18px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px;padding:clamp(18px,3vh,34px) clamp(18px,3vw,48px) clamp(12px,2vh,22px)}
-h1{margin:0;font-size:clamp(44px,7vw,92px);line-height:1;font-weight:700;letter-spacing:-.02em}
-header p{margin:0;font-size:clamp(17px,1.5vw,21px)}
-/* Kommt ein zweites Spiel dazu, stehen die Kacheln nebeneinander */
-main{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:clamp(12px,1.4vw,22px);padding:0 clamp(18px,3vw,48px) clamp(18px,3vw,48px)}
-.spiel{position:relative;display:flex;align-items:flex-end;min-height:min(520px,78vh);overflow:hidden;color:var(--hell);text-decoration:none;background:#10131a;isolation:isolate}
-.spiel:focus-visible{outline:5px solid var(--tinte);outline-offset:4px}
-.spiel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;animation:wechsel 24s infinite;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.spiel img:nth-of-type(1){object-position:48% 60%}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#0b0d13;color:var(--hell);font:18px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,48px) clamp(10px,1.6vh,18px)}
+h1{margin:0;font-size:clamp(34px,4.6vw,62px);line-height:1;letter-spacing:-.01em}
+h1 i{font-style:normal;color:var(--gelb)}
+header p{margin:0;color:#aab1bf}
+/* Kacheln: die gewählte wird breit und hell, die anderen treten zurück. Für ein weiteres Spiel einen Block kopieren. */
+main{flex:1;min-height:0;display:flex;gap:clamp(10px,1.2vw,18px);padding:0 clamp(16px,3vw,48px)}
+.spiel{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer;color:var(--hell);text-decoration:none;background:#10131a;isolation:isolate;border:4px solid transparent;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1),border-color .25s,filter .35s;filter:saturate(.35) brightness(.55)}
+.spiel:hover{filter:saturate(.8) brightness(.8)}
+.spiel.an{flex-grow:2.3;filter:none;border-color:var(--akzent);box-shadow:0 0 44px -10px var(--akzent)}
+.spiel:focus-visible{outline:3px solid var(--hell);outline-offset:3px}
+.spiel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;animation:wechsel 24s infinite}
 .spiel img:nth-of-type(2){animation-delay:6s}.spiel img:nth-of-type(3){animation-delay:12s}.spiel img:nth-of-type(4){animation-delay:18s}
 @keyframes wechsel{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
 .spiel img:first-of-type{animation-name:erstes}
 @keyframes erstes{0%,25%{opacity:1}29%,96%{opacity:0}100%{opacity:1}}
-.spiel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,15,.86),rgba(8,10,15,.5) 34%,transparent 66%)}
-.spiel:hover img{transform:scale(1.035)}
-.text{width:100%;padding:clamp(20px,3vw,44px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px}
-h2{margin:0 0 10px;font-size:clamp(64px,10vw,150px);line-height:.84;font-weight:700;letter-spacing:-.02em}
-.text p{margin:0;max-width:54ch;font-size:clamp(17px,1.4vw,20px)}
-.text .braucht{margin-top:8px;font-size:16px;color:#d5d8de}
-.los{flex:none;background:var(--gelb);color:var(--tinte);font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1;padding:20px 30px;display:flex;align-items:center;gap:14px;transition:padding .18s,background .18s}
-.los::before{content:"";border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:currentColor}
-.spiel:hover .los,.spiel:focus-visible .los{background:var(--hell);padding-right:46px}
-@media(prefers-reduced-motion:reduce){.spiel img{animation:none!important;transition:none}.spiel img:first-of-type{opacity:1}.spiel:hover img{transform:none}.los{transition:none}}
+.spiel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,15,.92),rgba(8,10,15,.55) 36%,transparent 68%)}
+.haken{position:absolute;right:14px;top:14px;background:var(--akzent);color:var(--tinte);font-weight:700;padding:6px 14px;opacity:0;transform:translateY(-10px);transition:.25s}
+.an .haken{opacity:1;transform:none}
+.text{width:100%;padding:clamp(16px,2.4vw,40px)}
+h2{margin:0 0 6px;font-size:clamp(34px,4.6vw,86px);line-height:.92;letter-spacing:-.01em}
+.text p{margin:0;max-width:52ch;font-size:clamp(15px,1.2vw,19px);display:none}
+.an .text p{display:block}
+.text .braucht{margin-top:8px;font-size:15px;color:#c3c8d2}
+footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;padding:clamp(14px,2.6vh,28px) 16px}
+#start{display:flex;align-items:center;gap:16px;min-width:min(100%,380px);justify-content:center;background:var(--akzent);color:var(--tinte);text-decoration:none;font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1;padding:22px 48px;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);transition:filter .18s,transform .18s,background .3s}
+#start::before{content:"";border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:currentColor}
+#start:hover{filter:brightness(1.12);transform:scale(1.03)}
+#start:focus-visible{filter:brightness(1.2)}
+#wahl{color:#aab1bf}
+#wahl b{color:var(--hell)}
+@media(max-width:760px){
+ body{height:auto;min-height:100dvh}
+ main{flex-direction:column}
+ .spiel{flex:none;height:28vh;min-height:190px}
+ .spiel.an{height:46vh;min-height:320px}
+ footer{position:sticky;bottom:0;background:rgba(11,13,19,.95)}
+}
+@media(prefers-reduced-motion:reduce){.spiel,.haken,#start{transition:none}.spiel img{animation:none}.spiel img:first-of-type{opacity:1}}
 </style>
 </head>
 <body>
-<header><h1>Playtests</h1><p>Spiel anklicken und direkt im Browser losspielen.</p></header>
+<header><h1>Play<i>tests</i></h1><p>Spiel wählen, dann starten. Läuft direkt im Browser.</p></header>
 <main>
 
-<!-- Ein Spiel. Für ein weiteres diesen Block kopieren, Link, Bilder und Texte anpassen (vier Bilder, sonst stimmt der Wechsel nicht). -->
-<a class="spiel" href="../kante/">
- <img src="bilder/kante-party.webp" alt="">
+<a class="spiel an" href="../kante/" data-name="Edge Runner" data-farbe="#ffc83d">
+ <img src="bilder/kante-party.webp" alt="" style="object-position:48% 60%">
  <img src="bilder/kante-nordlicht.webp" alt="">
  <img src="bilder/kante-azul.webp" alt="">
  <img src="bilder/kante-resonanz.webp" alt="">
+ <span class="haken">Ausgewählt</span>
  <div class="text">
-  <div>
-   <h2>Edge Runner</h2>
-   <p>Surfe über Rampen, rase im Takt durch einen Tunnel oder renn gegen Freunde um die Wette.</p>
-   <p class="braucht">Am PC mit Maus und Tastatur, auf dem Handy mit Touch. Party für bis zu acht Leute.</p>
-  </div>
-  <span class="los">Spielen</span>
+  <h2>Edge Runner</h2>
+  <p>Surfe über Rampen, rase im Takt durch einen Tunnel oder renn gegen Freunde um die Wette.</p>
+  <p class="braucht">Am PC mit Maus und Tastatur, auf dem Handy mit Touch. Party für bis zu acht Leute.</p>
+ </div>
+</a>
+
+<a class="spiel" href="../kante/strikeforce/" data-name="Strikeforce" data-farbe="#ff8a3d">
+ <img src="bilder/strikeforce-zitadelle.webp" alt="">
+ <img src="bilder/strikeforce-staubhof.webp" alt="">
+ <img src="bilder/strikeforce-frachtdeck.webp" alt="">
+ <img src="bilder/strikeforce-betonwerk.webp" alt="">
+ <span class="haken">Ausgewählt</span>
+ <div class="text">
+  <h2>Strikeforce</h2>
+  <p>Arena-Shooter mit Wellen-Überleben, Team-Gefechten, Taktikrunden und vielen Waffen.</p>
+  <p class="braucht">Nur am PC mit Maus und Tastatur. Allein gegen Bots oder mit Freunden.</p>
  </div>
 </a>
 
 </main>
+<footer>
+ <a id="start" href="../kante/">Spiel starten</a>
+ <span id="wahl" aria-live="polite">Gewählt: <b>Edge Runner</b></span>
+</footer>
+<script>
+// Erst wählen, dann starten. Doppelklick oder Enter auf der gewählten Kachel startet direkt.
+const spiele = [...document.querySelectorAll('.spiel')], start = document.getElementById('start');
+function waehle(s) {
+  spiele.forEach(x => { x.classList.toggle('an', x === s); x.setAttribute('aria-current', x === s); });
+  start.href = s.getAttribute('href');
+  document.querySelector('#wahl b').textContent = s.dataset.name;
+  document.documentElement.style.setProperty('--akzent', s.dataset.farbe);
+  try { localStorage.setItem('playtests.wahl', s.dataset.name); } catch { }
+}
+for (const s of spiele) {
+  s.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // neuer Tab bleibt möglich
+    if (!s.classList.contains('an') || e.detail === 1) { e.preventDefault(); waehle(s); }
+  });
+  s.addEventListener('dblclick', () => location.href = s.href);
+}
+addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const i = spiele.findIndex(s => s.classList.contains('an'));
+  const s = spiele[(i + (e.key === 'ArrowRight' ? 1 : spiele.length - 1)) % spiele.length];
+  waehle(s); s.focus();
+});
+let gemerkt = ''; try { gemerkt = localStorage.getItem('playtests.wahl'); } catch { }
+waehle(spiele.find(s => s.dataset.name === gemerkt) || spiele[0]);
+</script>
 </body>
 </html>
