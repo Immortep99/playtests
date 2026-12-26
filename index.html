@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l/S9RdoYGqRqnDGVClI/oCGnbVa19X3Yq7BUDehM+0Y=' 'sha256-GDKRRy9z1KwUtg0pJUSTc6ElxnZjXXv9F/PeBfGxwww='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bESR8Dpj3+cibH+tH6Qf8m4muDdtuC3txLGvCxNkLUM=' 'sha256-GDKRRy9z1KwUtg0pJUSTc6ElxnZjXXv9F/PeBfGxwww='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playtests: Spiele im Browser</title>
 <meta name="description" content="Spiele direkt im Browser. Spiel wählen und losspielen, ohne Installation.">
@@ -10,7 +10,7 @@
 <meta property="og:title" content="Playtests: Spiele im Browser">
 <meta property="og:description" content="Spiel wählen und losspielen, ohne Installation.">
 <meta property="og:url" content="https://immortep99.github.io/playtests/">
-<meta property="og:image" content="https://immortep99.github.io/playtests/bilder/kante-party.webp">
+<meta property="og:image" content="https://immortep99.github.io/playtests/bilder/edge-runner-party.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10131a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc83d'/%3E%3Cpath d='M10 6l16 10-16 10z' fill='%2317130c'/%3E%3C/svg%3E">
@@ -95,11 +95,11 @@ html:has(#fenster[open]){overflow:hidden}
 <header><h1>Play<i>tests</i></h1><p>Spiel wählen, dann starten. Läuft direkt im Browser.</p><button type="button" id="freunde" aria-haspopup="dialog">Freunde <span id="freunde-n"></span></button></header>
 <main>
 
-<a class="spiel an" href="../kante/" data-name="Edge Runner" data-farbe="#ffc83d">
- <img src="bilder/kante-party.webp" alt="" style="object-position:48% 60%">
- <img src="bilder/kante-nordlicht.webp" alt="">
- <img src="bilder/kante-azul.webp" alt="">
- <img src="bilder/kante-resonanz.webp" alt="">
+<a class="spiel an" href="../edge-runner/" data-name="Edge Runner" data-farbe="#ffc83d">
+ <img src="bilder/edge-runner-party.webp" alt="" style="object-position:48% 60%">
+ <img src="bilder/edge-runner-nordlicht.webp" alt="">
+ <img src="bilder/edge-runner-azul.webp" alt="">
+ <img src="bilder/edge-runner-resonanz.webp" alt="">
  <span class="haken">Ausgewählt</span>
  <div class="text">
   <h2>Edge Runner</h2>
@@ -108,7 +108,7 @@ html:has(#fenster[open]){overflow:hidden}
  </div>
 </a>
 
-<a class="spiel" href="../kante/strikeforce/" data-name="Strikeforce" data-farbe="#ff8a3d">
+<a class="spiel" href="../strikeforce/" data-name="Strikeforce" data-farbe="#ff8a3d">
  <img src="bilder/strikeforce-zitadelle.webp" alt="">
  <img src="bilder/strikeforce-staubhof.webp" alt="">
  <img src="bilder/strikeforce-frachtdeck.webp" alt="">
@@ -121,7 +121,7 @@ html:has(#fenster[open]){overflow:hidden}
  </div>
 </a>
 
-<a class="spiel" href="../kante/stapelfehde/" data-name="Stapelfehde" data-farbe="#e0a33c">
+<a class="spiel" href="../stapelfehde/" data-name="Stapelfehde" data-farbe="#e0a33c">
  <img src="bilder/stapelfehde-1.webp" alt="">
  <img src="bilder/stapelfehde-2.webp" alt="">
  <img src="bilder/stapelfehde-3.webp" alt="">
@@ -133,7 +133,7 @@ html:has(#fenster[open]){overflow:hidden}
   <p class="braucht">Am PC und auf dem Handy. Maus oder Touch.</p>
  </div>
 </a>
-<a class="spiel" href="../kante/kreuzfeuer/" data-name="Kreuzfeuer" data-farbe="#ff5a1f">
+<a class="spiel" href="../kreuzfeuer/" data-name="Kreuzfeuer" data-farbe="#ff5a1f">
  <img src="bilder/kreuzfeuer-2.webp" alt="">
  <img src="bilder/kreuzfeuer-3.webp" alt="">
  <img src="bilder/kreuzfeuer-1.webp" alt="">
@@ -145,7 +145,7 @@ html:has(#fenster[open]){overflow:hidden}
   <p class="braucht">Am PC und auf dem Handy. Tastatur, Gamepad oder Touch.</p>
  </div>
 </a>
-<a class="spiel" href="../kante/digger/" data-name="Digger vs Bomber" data-farbe="#ff9c10">
+<a class="spiel" href="../digger/" data-name="Digger vs Bomber" data-farbe="#ff9c10">
  <img src="bilder/digger-wiese.webp" alt="">
  <img src="bilder/digger-diamanten.webp" alt="">
  <img src="bilder/digger-schnee.webp" alt="">
@@ -158,7 +158,7 @@ html:has(#fenster[open]){overflow:hidden}
  </div>
 </a>
 
-<a class="spiel" href="../kante/100games/" data-name="100 Games" data-farbe="#8b6cff">
+<a class="spiel" href="../100games/" data-name="100 Games" data-farbe="#8b6cff">
  <img src="bilder/100games-kueken.webp" alt="">
  <img src="bilder/100games-schach.webp" alt="" style="object-position:82% 50%">
  <img src="bilder/100games-loch.webp" alt="">
@@ -173,7 +173,7 @@ html:has(#fenster[open]){overflow:hidden}
 
 </main>
 <footer>
- <a id="start" href="../kante/">Spiel starten</a>
+ <a id="start" href="../edge-runner/">Spiel starten</a>
  <span id="wahl" aria-live="polite">Gewählt: <b>Edge Runner</b></span>
 </footer>
 <dialog id="fenster" aria-labelledby="ftitel">
@@ -184,10 +184,10 @@ html:has(#fenster[open]){overflow:hidden}
 <script>
 // ───────────────────────── Gemeinsame Freundesliste mit Edge Runner ─────────────────────────
 // Diese Datei liegt gleichlautend in 100Games/src und Shooter/src. Änderungen immer in beiden machen.
-// Vorlage ist KANTE/src/57-freunde.js: gleicher Schlüssel, gleiche Liste (localStorage 'kante.v1', Feld fr), gleiche Nachrichten, gleiche Prüfungen.
+// Vorlage ist src/57-freunde.js von Edge Runner: gleicher Schlüssel, gleiche Liste (localStorage 'kante.v1', Feld fr), gleiche Nachrichten, gleiche Prüfungen.
 // Unterschiede: Hier wird nie ein vorhandener Schlüssel ersetzt, es gibt keine Einladungen in Spielrunden, und ein verdecktes Fenster gibt die Leitung ab.
 const Freunde = (() => {
-const FURL = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', FSEITE = 'https://immortep99.github.io/kante/', FABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', FMAX = 40, FGILT = 30 * 60000, FOFFEN = 8, FEC = { name: 'ECDH', namedCurve: 'P-256' };
+const FURL = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', FSEITE = 'https://immortep99.github.io/edge-runner/', FABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', FMAX = 40, FGILT = 30 * 60000, FOFFEN = 8, FEC = { name: 'ECDH', namedCurve: 'P-256' };
 const FSTUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 const FR = { da: 0, stand: 'aus', P: new Map(), V: new Map(), W: new Map(), paar: new Map(), weg: new Set(), zahl: new Map(), meine: new Set(), sid: Math.random().toString(36).slice(2), meldung: '', st: '' };   // P: Adressen beim Dienst, V: Freunde mit Leitung, W: Leitungen im Aufbau
 let H = { spiel: '', name: () => '', nenne() { }, lage: () => '', info() { }, neu() { }, ton() { }, daten: null, alte: null };   // was das jeweilige Spiel beisteuert, siehe start()
