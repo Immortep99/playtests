@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l/S9RdoYGqRqnDGVClI/oCGnbVa19X3Yq7BUDehM+0Y=' 'sha256-GDKRRy9z1KwUtg0pJUSTc6ElxnZjXXv9F/PeBfGxwww='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playtests: Spiele im Browser</title>
 <meta name="description" content="Spiele direkt im Browser. Spiel wählen und losspielen, ohne Installation.">
@@ -20,7 +21,13 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;back
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,48px) clamp(10px,1.6vh,18px)}
 h1{margin:0;font-size:clamp(34px,4.6vw,62px);line-height:1;letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--gelb)}
-header p{margin:0;color:#aab1bf}
+header p{margin:0 0 0 auto;color:#aab1bf}
+#freunde{align-self:center;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px;border:2px solid var(--gelb);background:transparent;color:var(--gelb);font:inherit;font-weight:700;cursor:pointer}
+#freunde:hover{background:var(--gelb);color:var(--tinte)}
+#freunde:focus-visible{outline:3px solid var(--hell);outline-offset:3px}
+#freunde-n{background:var(--gelb);color:var(--tinte);font-size:14px;padding:1px 8px}
+#freunde:hover #freunde-n{background:var(--tinte);color:var(--gelb)}
+#freunde-n:empty{display:none}
 /* Kacheln: die gewählte wird breit und hell, die anderen treten zurück. Für ein weiteres Spiel einen Block kopieren. */
 main{flex:1;min-height:0;display:flex;gap:clamp(10px,1.2vw,18px);padding:0 clamp(16px,3vw,48px)}
 .spiel{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer;color:var(--hell);text-decoration:none;background:#10131a;isolation:isolate;border:4px solid transparent;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1),border-color .25s,filter .35s;filter:saturate(.35) brightness(.55)}
@@ -47,7 +54,34 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 #start:focus-visible{filter:brightness(1.2)}
 #wahl{color:#aab1bf}
 #wahl b{color:var(--hell)}
+/* Freunde-Fenster. Den Inhalt (fk-…) baut der gemeinsame Freunde-Baustein selbst. */
+#fenster{width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:2px solid var(--gelb);background:#10131a;color:var(--hell);overflow:hidden}
+#fenster[open]{display:flex;flex-direction:column}
+#fenster::backdrop{background:rgba(4,5,9,.78)}
+html:has(#fenster[open]){overflow:hidden}
+.fkopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fkopf h2{margin:0;font-size:30px}
+#fbox{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 20px;font-size:16px}
+#fbox,.fk-teil{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#fbox>*,.fk-teil>*{flex-shrink:0}
+#fbox>*,.fk-teil,.fk-teil>div{width:100%}
+#fbox p{margin:0}
+#fbox [hidden]{display:none!important}
+#fenster input{min-width:0;padding:9px 12px;border:1px solid #3a4657;background:#0b0d13;color:var(--hell);font:inherit;font-size:16px}
+.fk-k,#zu{min-height:40px;padding:8px 16px;border:0;background:#232b3a;color:var(--hell);font:inherit;font-weight:600;cursor:pointer}
+.fk-k:hover,#zu:hover{background:#323d52}.fk-k:disabled{opacity:.4;cursor:default}
+#fbox .fk-k{width:auto}
+.fk-haupt,.fk-haupt:hover{background:var(--gelb);color:var(--tinte);font-weight:700}.fk-haupt:hover{filter:brightness(1.12)}
+#fenster :focus-visible{outline:2px solid var(--gelb);outline-offset:2px}
+.fk-leise{font-size:14px;color:#aab1bf}
+.fk-klein{font-size:14px;color:#aab1bf}.fk-warn{color:#ff7a6b}.fk-meld{color:#48d890;font-weight:700}
+.fk-z{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fk-z input{flex:1 1 200px}
+.fk-f{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
+.fk-n{margin-right:auto}.fk-n span{display:block}.fk-n b::before{content:"";display:inline-block;width:9px;height:9px;background:#3a4657;margin-right:8px}.fk-f.da .fk-n b::before{background:#48d890}
+#info{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100% - 32px);padding:10px 18px;background:#10131a;border:2px solid var(--gelb);color:var(--hell);pointer-events:none}
+#info:empty{display:none}
 @media(max-width:760px){
+ header p{order:3;width:100%;margin:6px 0 0}
  body{height:auto;min-height:100dvh}
  main{flex-direction:column}
  .spiel{flex:none;height:28vh;min-height:190px}
@@ -58,7 +92,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 </style>
 </head>
 <body>
-<header><h1>Play<i>tests</i></h1><p>Spiel wählen, dann starten. Läuft direkt im Browser.</p></header>
+<header><h1>Play<i>tests</i></h1><p>Spiel wählen, dann starten. Läuft direkt im Browser.</p><button type="button" id="freunde" aria-haspopup="dialog">Freunde <span id="freunde-n"></span></button></header>
 <main>
 
 <a class="spiel an" href="../kante/" data-name="Edge Runner" data-farbe="#ffc83d">
@@ -118,6 +152,316 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
  <a id="start" href="../kante/">Spiel starten</a>
  <span id="wahl" aria-live="polite">Gewählt: <b>Edge Runner</b></span>
 </footer>
+<dialog id="fenster" aria-labelledby="ftitel">
+ <div class="fkopf"><h2 id="ftitel">Freunde</h2><button type="button" id="zu" autofocus>Schließen</button></div>
+ <div id="fbox"></div>
+</dialog>
+<div id="info" role="status"></div>
+<script>
+// ───────────────────────── Gemeinsame Freundesliste mit Edge Runner ─────────────────────────
+// Diese Datei liegt gleichlautend in 100Games/src und Shooter/src. Änderungen immer in beiden machen.
+// Vorlage ist KANTE/src/57-freunde.js: gleicher Schlüssel, gleiche Liste (localStorage 'kante.v1', Feld fr), gleiche Nachrichten, gleiche Prüfungen.
+// Unterschiede: Hier wird nie ein vorhandener Schlüssel ersetzt, es gibt keine Einladungen in Spielrunden, und ein verdecktes Fenster gibt die Leitung ab.
+const Freunde = (() => {
+const FURL = 'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.4', FSEITE = 'https://immortep99.github.io/kante/', FABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', FMAX = 40, FGILT = 30 * 60000, FOFFEN = 8, FEC = { name: 'ECDH', namedCurve: 'P-256' };
+const FSTUN = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+const FR = { da: 0, stand: 'aus', P: new Map(), V: new Map(), W: new Map(), paar: new Map(), weg: new Set(), zahl: new Map(), meine: new Set(), sid: Math.random().toString(36).slice(2), meldung: '', st: '' };   // P: Adressen beim Dienst, V: Freunde mit Leitung, W: Leitungen im Aufbau
+let H = { spiel: '', name: () => '', nenne() { }, lage: () => '', info() { }, neu() { }, ton() { }, daten: null, alte: null };   // was das jeweilige Spiel beisteuert, siehe start()
+
+// ── Bausteine wie in der Vorlage ──
+const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, istObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const sauber = s => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\u3164\ufeff\uffa0]/g, '').trim().slice(0, 16) || 'Gast', nameOk = s => typeof s === 'string' && s.trim() ? sauber(s) : '';
+const frHex = B => [...new Uint8Array(B)].map(b => b.toString(16).padStart(2, '0')).join(''), frBytes = t => new TextEncoder().encode(t), frB64 = B => btoa(String.fromCharCode(...B)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), frHer = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const frZufall = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => FABC[b & 31]).join('');
+const frForm = (t, n) => { try { return typeof t === 'string' && t.length === Math.ceil(n * 4 / 3) && /^[\w-]+$/.test(t) && frHer(t).length === n && frB64(frHer(t)) === t ? t : ''; } catch { return ''; } };   // genau eine Schreibweise je Wert
+const frPk = t => frForm(t, 65) && frHer(t)[0] === 4 ? t : '', frKeyForm = k => k && typeof k === 'object' && frForm(k.x, 32) && frForm(k.y, 32) && frForm(k.d, 32) ? { x: k.x, y: k.y, d: k.d } : null;
+
+// ── Lager: der Spielstand von Edge Runner ──
+// Gelesen wird immer frisch, geschrieben nur das Feld fr. Alles andere kommt unverändert aus dem Speicher zurück.
+// Kennt diese Fassung das Format nicht, schreibt sie nichts (sperre).
+const koHash = t => { let a = 0x9e3779b9, b = 0x7f4a7c15; t = 'er|' + t.length + '|' + t + '|surf und renn'; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 15; b ^= a >>> 13; } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36); };
+const koSiegel = d => { const p = obj(d.party), h = obj(p.hat), g = p.lila === undefined && p.gruen === undefined ? [p.geld | 0] : [p.lila | 0, p.gruen | 0]; return koHash(JSON.stringify([...g, h.s, h.z, h.l, d.frei | 0, p.tut ? 1 : 0])); };
+// Stände, die Edge Runner selbst zurückweist, würde es samt unserer Änderung überschreiben. Also dort nichts eintragen.
+const koEcht = d => 'sig' in d ? d.sig === koSiegel(d) : !(['geld', 'lila', 'gruen'].reduce((a, k) => a + (obj(d.party)[k] | 0), 0) > 5000);
+const klon = o => JSON.parse(JSON.stringify(o)), leer = f => { for (const k of ['L', 'alt', 'ei']) if (!f[k]) f[k] = []; return f; };
+function frFormat(f) {   // nur, was Edge Runner heute schreibt. Die Umstellung noch älterer Listen macht Edge Runner selbst.
+  if (f === undefined) return true; if (!istObj(f) || 'code' in f || 'nein' in f) return false; for (const k of ['L', 'alt', 'ei']) if (f[k] !== undefined && !Array.isArray(f[k])) return false;
+  if (f.key !== undefined && f.key !== null && !frKeyForm(f.key)) return false; const L = f.L || []; if (L.length && !f.key) return false;
+  return L.every(q => istObj(q) && frPk(q.pk) && /^f[0-9a-f]{32}$/.test(q.id) && ['ok', 'raus', 'rein'].includes(q.st) && (q.name === undefined || typeof q.name === 'string')) && (f.alt || []).every(n => typeof n === 'string') && (f.ei || []).every(e => istObj(e) && typeof e.code === 'string' && Number.isFinite(e.bis));
+}
+const wert = (b, o, t) => JSON.stringify(b) === JSON.stringify(o) ? t : o;   // was nur eine Seite geändert hat, gilt
+function menge(b, o, t, k, beide, frisch) {   // Dazugekommenes beider Seiten bleibt, Entferntes bleibt entfernt
+  const M = L => new Map(L.map(q => [k(q), q])), B = M(b), O = M(o), T = M(t), R = []; for (const [i, q] of O) if (T.has(i)) R.push(beide ? beide(B.get(i), q, T.get(i)) : q); else if (!B.has(i) || frisch && frisch(i)) R.push(q); for (const [i, q] of T) if (!O.has(i) && !B.has(i)) R.push(q); return R;
+}
+const Lager = {
+  key: 'kante.v1', fr: leer({}), name: '', teil: true, raw: null, basis: '{}', sperre: '', voll: 0, neuT: new Map(),
+  pruef(s) { if (s === null) return null; const j = JSON.parse(s); if (!istObj(j) || !istObj(j.maps) || !koEcht(j) || !frFormat(j.fr)) throw 0; return j; },
+  lesen() {   // { s, j }: Text und Inhalt, j ist null, wenn es noch keinen Spielstand gibt
+    let s; try { s = localStorage.getItem(this.key); } catch { this.sperre = 'speicher'; return null; } try { const j = this.pruef(s); this.sperre = ''; return { s, j }; } catch { this.sperre = 'format'; return null; }
+  },
+  misch(b, t) {
+    const o = this.fr; b = leer(klon(b)); t = leer(klon(t)); const ko = o.key && o.key.d, kt = t.key && t.key.d;
+    if (kt && ko !== kt) { for (const k in o) delete o[k]; Object.assign(o, t); return; }   // im Speicher liegt schon ein anderer Schlüssel: der gilt immer
+    for (const k of new Set([...Object.keys(o), ...Object.keys(t)])) if (!['key', 'L', 'alt', 'ei', 'an'].includes(k)) { if (k in t) o[k] = t[k]; else delete o[k]; }   // unbekannte Felder gehören Edge Runner
+    const n = Date.now(); o.L = menge(b.L, o.L, t.L, q => q.id, (x, p, q) => {
+      x = x || {}; const st = p.st !== x.st && q.st !== x.st && (p.st === 'ok' || q.st === 'ok') ? 'ok' : wert(x.st, p.st, q.st), name = wert(x.name, p.name, q.name) || '', w = wert(x.w, p.w, q.w), zu = Math.max(p.zu || 0, q.zu || 0);
+      Object.assign(p, q, { st, name }); if (w) p.w = w; else delete p.w; if (zu) p.zu = zu; return p;
+    }, id => n - (this.neuT.get(id) || 0) < 3000);
+    o.ei = menge(b.ei, o.ei, t.ei, q => q.code).filter(e => !FR.weg.has(e.code)); o.alt = menge(b.alt, o.alt, t.alt, q => q); const an = wert(b.an, o.an, t.an); if (an === undefined) delete o.an; else o.an = an;
+  },
+  nimm(r, b) { this.name = r.j ? nameOk(r.j.name) : ''; this.teil = !r.j || obj(r.j.set).teil !== false; if (r.s === this.raw) return; const t = r.j && r.j.fr || {}; if (r.j) { this.misch(b || JSON.parse(this.basis), t); this.basis = JSON.stringify(t); } this.raw = r.s; },
+  holen() { const r = this.lesen(); if (r) this.nimm(r); return !!r; },
+  save() {   // lesen, mischen und schreiben ohne Pause dazwischen
+    const r = this.lesen(); if (!r) return false; this.nimm(r); const j = r.j || { name: '', set: {}, maps: {} }, f = JSON.stringify(this.fr); if (r.j && JSON.stringify(r.j.fr) === f) return true;
+    j.fr = JSON.parse(f); try { if (!frFormat(j.fr)) return false; const s = JSON.stringify(j); localStorage.setItem(this.key, s); this.raw = s; this.basis = f; this.voll = 0; return true; } catch { this.voll = 1; return false; }
+  },
+  bild: f => JSON.stringify([obj(f.key).d, (f.L || []).map(q => q.id + q.st).sort(), (f.ei || []).map(e => e.code).sort(), (f.alt || []).slice().sort()]),
+  fremd(alt) {   // ein anderes Fenster hat gespeichert. alt ist der gemeinsame Ausgangspunkt
+    const r = this.lesen(); if (!r) return; let b; try { b = (this.pruef(alt) || {}).fr || {}; } catch { } this.nimm(r, b);
+    if (r.j && this.bild(r.j.fr || {}) !== this.bild(this.fr)) { const n = Date.now(); if (n - (this.nt || 0) > 10000) { this.nt = n; this.nn = 0; } if (this.nn++ < 5) { clearTimeout(this.nu); this.nu = setTimeout(() => this.save(), 150 + Math.random() * 350); } }   // gleichzeitig geschrieben: Fehlendes nachtragen
+  }
+};
+const frD = () => Lager.fr, meinName = () => Lager.name || nameOk(H.name()) || 'Gast';
+const frGeht = () => typeof RTCPeerConnection !== 'undefined' && typeof WebSocket !== 'undefined' && !!(window.crypto && crypto.subtle);
+function frAlt(f, name) { name = sauber(name); if (f.alt.length < FMAX && !f.alt.includes(name)) f.alt.push(name); }
+
+// ── Schlüssel ──
+const frOeff = pk => crypto.subtle.importKey('raw', frHer(pk), FEC, false, []), frId = async pk => { await frOeff(pk); return 'f' + frHex(await crypto.subtle.digest('SHA-256', frHer(pk))).slice(0, 32); };   // wirft, wenn der Punkt nicht auf der Kurve liegt
+async function frMac(geheim, info) { return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: frBytes(info) }, await crypto.subtle.importKey('raw', geheim, 'HKDF', false, ['deriveKey']), { name: 'HMAC', hash: 'SHA-256', length: 256 }, false, ['sign', 'verify']); }
+const frSiegel = async (K, ...t) => frHex(await crypto.subtle.sign('HMAC', K, frBytes(t.join('|')))), frStimmt = async (K, m, ...t) => typeof m === 'string' && /^[0-9a-f]{64}$/.test(m) && crypto.subtle.verify('HMAC', K, Uint8Array.from(m.match(/../g), h => parseInt(h, 16)), frBytes(t.join('|')));
+const frAdr = async (K, ...t) => 'kante' + (await frSiegel(K, 'adresse', ...t)).slice(0, 32), frNeuAdr = () => 'kante' + frHex(crypto.getRandomValues(new Uint8Array(16)));
+async function frKeyLaden(s) {   // prüft auch, ob der öffentliche Teil wirklich zum privaten gehört
+  const priv = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', ...s }, FEC, false, ['deriveBits']), pk = frB64([4, ...frHer(s.x), ...frHer(s.y)]), id = await frId(pk), e = await crypto.subtle.generateKey(FEC, false, ['deriveBits']);
+  const [a, b] = await Promise.all([crypto.subtle.deriveBits({ name: 'ECDH', public: e.publicKey }, priv, 256), crypto.subtle.deriveBits({ name: 'ECDH', public: await frOeff(pk) }, e.privateKey, 256)]); if (frHex(a) !== frHex(b)) throw Error('Schlüssel passt nicht'); return { d: s.d, pk, id, priv };
+}
+async function frSchluesselNeu() { const p = await crypto.subtle.generateKey(FEC, true, ['deriveBits']), { x, y, d } = await crypto.subtle.exportKey('jwk', p.privateKey); return { x, y, d }; }
+// Der eigene Schlüssel. Neu entsteht er nur, wenn im Speicher noch keiner und kein Freund steht. Ein vorhandener, der sich nicht laden lässt, bleibt liegen.
+function frSchluessel() {
+  const s = frD().key; if (FR.k && s && FR.k.d === s.d) return Promise.resolve(FR.k);
+  const da = async () => { if (!Lager.holen()) throw Error('Die Freundesliste lässt sich nicht lesen.'); const s = frD().key; if (!s && frD().L.length) throw Error('Zu dieser Freundesliste fehlt der Schlüssel.'); return s ? frKeyLaden(frKeyForm(s)) : null; };
+  const los = async () => { let k = await da(); if (k) return k; const n = await frSchluesselNeu(); k = await da(); if (k) return k; frD().key = n; if (!Lager.save()) { delete frD().key; throw Error('Dein Browser konnte die Freundesliste nicht speichern.'); } return da(); };
+  return FR.kp || (FR.kp = (navigator.locks ? navigator.locks.request('kante-schluessel', los) : los()).then(k => FR.k = k).finally(() => FR.kp = null));
+}
+function frFremdWeg() { for (const c of [...FR.V.values()]) if (!frBei(c.id) && !c.ade) { c.ade = 1; frSag(c, { t: 'nein' }); setTimeout(() => frWeg(c), 100); } }   // steht nicht mehr in der Liste, auch wenn ein anderes Fenster ihn gestrichen hat
+async function frPaar(pk) {   // Geheimnis einer Freundschaft und die beiden Adressen, unter denen sich genau diese zwei finden
+  const k = await frSchluessel(), n = k.pk + pk; if (FR.paar.has(n)) return FR.paar.get(n);
+  const K = await frMac(await crypto.subtle.deriveBits({ name: 'ECDH', public: await frOeff(pk) }, k.priv, 256), 'edge-runner/freund/2|' + [k.pk, pk].sort().join('|')), id = await frId(pk), q = { K, id, mein: await frAdr(K, k.id), an: await frAdr(K, id) }; FR.paar.set(n, q); return q;
+}
+
+// ── Einladung ── 32 Zeichen: 4 Ablaufminute, 16 Zufall (80 Bit), 12 Prüfsumme über den Schlüssel des Einladenden (60 Bit)
+const frPfand = async (s, pk) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', frBytes('edge-runner/einladung/2|' + s + '|' + pk)))].slice(0, 12).map(b => FABC[b & 31]).join('');
+const frEinKey = async code => { const K = await frMac(frBytes(code), 'edge-runner/einladung/2'); return { K, adr: await frAdr(K) }; };
+const frAusText = t => { t = String(t || ''); const m = t.match(/#freund=([\w-]+)/i); return (m ? m[1] : t).toUpperCase().replace(/[\s-]/g, ''); }, frLesen = t => { const c = frAusText(t); return c.length === 32 && [...c].every(z => FABC.includes(z)) ? c : ''; }, frAltCode = t => { const c = String(t || '').split('freund=').pop().toUpperCase().replace(/[\s-]/g, ''); return c.length === 12 && [...c].every(z => FABC.includes(z)); };
+const frRest = code => { const n = [...code.slice(0, 4)].reduce((a, z) => a * 32 + FABC.indexOf(z), 0) - Math.floor(Date.now() / 60000) & 0xfffff; return n > 0x7ffff ? n - 0x100000 : n; };   // Minuten nach der eigenen Uhr, nur für Hinweise
+const frGilt = e => !!e && !!frLesen(e.code) && e.bis > Date.now() && e.bis <= Date.now() + FGILT && !FR.weg.has(e.code), frOffen = () => frD().ei.filter(frGilt), frZeig = () => frOffen().find(e => e.code === FR.zeig);
+const frLink = code => (location.protocol !== 'https:' ? FSEITE : location.origin + location.pathname) + '#freund=' + code;
+async function frEinladung() {
+  const k = await frSchluessel(), D = frD(); if (D.L.length >= FMAX) throw Error('Deine Liste ist voll.'); if (frOffen().length >= FOFFEN) throw Error('Du hast schon acht offene Einladungen. Zieh sie zurück oder warte kurz.'); const bis = Date.now() + FGILT, m = Math.floor(bis / 60000), s = [15, 10, 5, 0].map(i => FABC[m >> i & 31]).join('') + frZufall(16), code = s + await frPfand(s, k.pk);
+  const E = frD(); E.ei = [...frOffen(), { code, bis }]; FR.meine.add(code); FR.zeig = code; Lager.save(); frSoll(); return code;
+}
+function frZurueckziehen() { for (const e of frD().ei) FR.weg.add(e.code); frD().ei = []; Lager.save(); for (const c of [...FR.W.values()]) if (c.ein && !c.ruf) frWeg(c); frSoll(); frMalen(); }
+const frBei = id => frD().L.find(f => f.id === id), frGleich = f => { const k = n => n.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim(), L = f.name ? frD().L.filter(q => q.name && k(q.name) === k(f.name)) : []; return [...L.filter(q => q.st === 'ok'), ...L.filter(q => q.st !== 'ok')]; };
+const frName = f => { const i = frGleich(f).findIndex(q => q.id === f.id); return f.name ? f.name + (i > 0 ? ' (' + (i + 1) + ')' : '') : 'Neuer Freund'; };   // gleiche Namen bleiben unterscheidbar
+const frSpar = () => { FR.spT = FR.spT || setTimeout(() => { FR.spT = 0; Lager.save(); }, 3000); };
+function frEintrag(pk, id, st) { const D = frD(); let f = frBei(id); if (!f) { if (D.L.length >= FMAX) return null; Lager.neuT.set(id, Date.now()); D.L.push(f = { pk, id, name: '', st }); } else if (f.st !== 'ok' && f.st !== st) f.st = 'ok'; Lager.save(); return f; }
+
+// ── Vermittlung ──
+// Nur ein Fenster dieses Browsers verbindet sich, über alle drei Spiele hinweg. Schließt es, übernimmt das nächste.
+const frSchloss = async () => { if (FR.schloss || !navigator.locks) return true; try { return await new Promise((ok, no) => { navigator.locks.request('kante-freunde', { ifAvailable: true }, l => { ok(!!l); if (l) return new Promise(r => FR.schloss = r); }).catch(no); }); } catch { return true; } };
+const frLos = () => { if (FR.schloss) { FR.schloss(); FR.schloss = null; } };
+// Edge Runner fragt nur alle paar Sekunden nach, ob die Leitung frei ist. Ein verdecktes Fenster gibt sie deshalb ab, außer eine hier erstellte Einladung läuft noch.
+const frBleibt = () => !document.hidden || !!FR.loes || frOffen().some(e => FR.meine.has(e.code));
+async function frAn() {
+  if (!frGeht() || Lager.sperre || !frD().an || FR.da) return; clearTimeout(FR.uhr); if (!frBleibt()) { FR.stand = 'ruht'; return; } FR.stand = 'sucht'; if (!await frSchloss()) { FR.stand = 'doppelt'; FR.uhr = setTimeout(frAn, 4000); frMalen(); return; }
+  if (FR.da) return; if (!frD().an || Lager.sperre || !frBleibt()) { FR.stand = 'ruht'; return frLos(); } FR.da = 1; frSoll(); frMalen();
+}
+// Für jeden Freund ohne Leitung und für jede offene Einladung gibt es beim Dienst eine eigene Adresse. Wer eine kennt, kennt damit keine andere.
+async function frSoll() {
+  if (!FR.da || FR.soll) return; FR.soll = 1;
+  try {
+    const Z = new Map(); for (const f of [...frD().L]) if (!FR.V.has(f.id)) { const q = await frPaar(f.pk).catch(() => null); if (q && q.id === f.id) Z.set(q.mein, { f: f.id }); } for (const e of frOffen()) Z.set((await frEinKey(e.code)).adr, { ein: e.code });
+    if (!FR.da) return; for (const po of [...FR.P.values()]) if (!Z.has(po.adr) && !po.loes) frPostenZu(po); let n = 0; for (const [adr, w] of Z) if (!FR.P.has(adr) && n++ < 4) frPosten(adr, w);
+  } catch { } finally { FR.soll = 0; frStand(); }
+}
+function frStand() { const Q = [...FR.P.values()].filter(p => !p.loes), s = !FR.da ? FR.stand : !Q.length || Q.some(p => p.auf) ? 'an' : Q.every(p => p.belegt) ? 'doppelt' : Q.some(p => p.warte) ? 'weg' : 'sucht'; if (s !== FR.stand) { FR.stand = s; frMalen(); } }
+function frPosten(adr, w) { const po = { adr, auf: 0, warte: 0, ...w }; FR.P.set(adr, po); frWaehl(po); return po; }
+function frPostenZu(po) { if (FR.P.get(po.adr) === po) FR.P.delete(po.adr); po.zu = 1; po.auf = 0; clearTimeout(po.uhr); const w = po.ws; po.ws = null; if (w) w.close(); }
+function frWaehl(po) {
+  if (po.zu) return; let tok = '', w, belegt = 0; try { tok = sessionStorage.frt || (sessionStorage.frt = frZufall(16)); } catch { tok = FR.tok || (FR.tok = frZufall(16)); } try { w = po.ws = new WebSocket(`${FURL}&id=${po.adr}&token=${tok}`); } catch { return; }
+  const auf = () => { if (po.ws !== w || po.auf || belegt) return; po.auf = 1; po.warte = 0; po.belegt = 0; frStand(); if (po.f) frRuf(po); else if (po.los) po.los(); }; w.onopen = () => setTimeout(auf, 3000);   // kennt der Dienst uns noch, meldet er sich nicht noch einmal
+  w.onmessage = e => { if (po.ws !== w || typeof e.data !== 'string' || e.data.length > 20000) return; let m; try { m = JSON.parse(e.data); } catch { return; } if (!m) return;
+    if (m.type === 'OPEN') auf(); else if (m.type === 'ID-TAKEN') belegt = 1; else if (m.type === 'EXPIRE') { for (const c of [...FR.W.values()]) if (c.ruf && c.po === po && c.an === m.src) frWeg(c); }
+    else if (m.type === 'OFFER') frAngebot(po, m).catch(() => { }); else if (m.type === 'ANSWER') { const c = m.payload && FR.W.get(m.payload.connectionId), s = c && frSdp(m.payload.sdp, 'answer'); if (c && c.ruf && c.po === po && c.an === m.src && s && frFp(s) && c.pc.signalingState === 'have-local-offer') c.pc.setRemoteDescription(s).catch(() => frWeg(c)); } };
+  w.onclose = () => { if (po.ws !== w) return; po.ws = null; po.auf = 0; po.belegt = belegt; if (po.loes) return frLoesEnde('Der Dienst ist gerade nicht erreichbar. Versuch es gleich noch einmal.'); po.warte = Math.min(60, (po.warte || 2) * 2); clearTimeout(po.uhr); po.uhr = setTimeout(() => frWaehl(po), po.warte * 1000); frStand(); };
+}
+// Alle Leitungen schließen. Den letzten Kontakt gleich speichern, damit danach kein Nachzügler mehr schreibt.
+function frHalt(stand) {
+  const C = [...FR.V.values(), ...FR.W.values()]; for (const c of FR.V.values()) { frSag(c, { t: 'tschuess' }); frGesehen(c); c.still = 1; } if (FR.V.size || FR.spT) { clearTimeout(FR.spT); FR.spT = 0; Lager.save(); }
+  clearTimeout(FR.uhr); FR.da = 0; FR.stand = stand; if (FR.loes) clearTimeout(FR.loes.uhr); FR.loes = null; for (const po of [...FR.P.values()]) frPostenZu(po); FR.V.clear(); FR.W.clear(); frLos(); setTimeout(() => { for (const c of C) frWeg(c); }, 150); frMalen();
+}
+const frFunk = (po, m) => { if (po.ws && po.ws.readyState === 1) po.ws.send(JSON.stringify(m)); };
+const frSdp = (s, art) => s && s.type === art && typeof s.sdp === 'string' && s.sdp.length < 9000 ? { type: art, sdp: s.sdp } : null, frFp = d => { const F = [...(d && d.sdp || '').matchAll(/fingerprint:\s*(\S+)\s+(\S+)/gi)].map(m => (m[1] + ' ' + m[2]).toUpperCase()); return F.length && new Set(F).size === 1 && /^SHA-256 [\dA-F]{2}(:[\dA-F]{2}){31}$/.test(F[0]) ? F[0] : ''; };   // mehrere verschiedene Abdrücke in einer Beschreibung sind ein Trick
+function frRufen(alle) { const n = Date.now(); for (const po of FR.P.values()) if (po.f && po.auf && n - (po.rufT || 0) > (alle ? 20000 : 180000)) frRuf(po); }   // wer später kommt, ruft an
+
+// ── Leitung ──
+function frLeitung(po, an, cid, ruf, K, id) {
+  const pc = new RTCPeerConnection({ iceServers: FSTUN }), c = { po, an, cid, ruf, K, id, ein: po.ein || '', pc, n: frZufall(26), t: Date.now(), ok: 0 }; c.k = pc.createDataChannel('kante-freund', { negotiated: true, id: 0 }); FR.W.set(cid, c); c.frist = setTimeout(() => { if (FR.V.get(c.id) !== c) frWeg(c); }, 20000);
+  c.k.onopen = () => { if (ruf) frSag(c, { t: 'h1', n: c.n }); }; c.k.onclose = () => frWeg(c); pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) frWeg(c); };
+  let kette = Promise.resolve(); c.k.onmessage = e => { const jetzt = Date.now(); c.t = jetzt; if (jetzt - (c.fz || 0) > 1000) { c.fz = jetzt; c.fn1 = 0; } if (++c.fn1 > 30) return frWeg(c); if (typeof e.data !== 'string' || e.data.length > 3000) return; let m; try { m = JSON.parse(e.data); } catch { return; } if (m && typeof m === 'object') kette = kette.then(() => frPost(c, m)).catch(() => frWeg(c)); }; return c;
+}
+const frSammeln = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') r(); }); });
+async function frRuf(po) { po.rufT = Date.now(); const f = frBei(po.f); if (!f || FR.V.has(f.id) || [...FR.W.values()].some(c => c.id === f.id && c.ruf)) return; const q = await frPaar(f.pk).catch(() => null); if (q && !po.zu) await frAnruf(po, q.K, q.an, f.id); }
+// Der Beweis im Angebot deckt Absender, Ziel und die ganze Beschreibung samt Fingerabdruck. Der Dienst kann nichts davon austauschen.
+async function frAnruf(po, K, an, id) {
+  const cid = 'dc_' + frZufall(16), c = frLeitung(po, an, cid, true, K, id);
+  try { await c.pc.setLocalDescription(await c.pc.createOffer()); await frSammeln(c.pc); if (!FR.W.has(cid)) return; const sdp = c.pc.localDescription.sdp; frFunk(po, { type: 'OFFER', dst: an, payload: { sdp: { type: 'offer', sdp }, type: 'data', connectionId: cid, metadata: { k: await frSiegel(K, 'ruf', po.adr, an, cid, sdp) }, label: cid, reliable: true, serialization: 'json', browser: 'chrome' } }); } catch { frWeg(c); }
+}
+async function frAngebot(po, m) {
+  const p = m.payload, s = p && frSdp(p.sdp, 'offer'), von = m.src, cid = p && p.connectionId, voll = () => { const R = [...FR.W.values()].filter(c => !c.ruf && !c.ein === !po.ein); return FR.W.has(cid) || R.length >= (po.ein ? 12 : 24) || R.filter(c => c.po === po || c.id && c.id === po.f).length >= (po.ein ? 4 : 2); }; if (po.loes || !s || !frFp(s) || !/^kante[0-9a-f]{32}$/.test(von) || !/^dc_\w{8,40}$/.test(cid) || von === po.adr || voll()) return;
+  let q, f; if (po.ein) { if (!frOffen().some(e => e.code === po.ein)) return; q = await frEinKey(po.ein); } else { f = frBei(po.f); if (!f) return; q = await frPaar(f.pk); if (q.an !== von) return; }
+  if (!p.metadata || !await frStimmt(q.K, p.metadata.k, 'ruf', von, po.adr, cid, s.sdp)) return;   // kein Freund und keine gültige Einladung: gar nicht erst antworten
+  if (po.zu || voll()) return; const c = frLeitung(po, von, cid, false, q.K, f ? f.id : ''); try { await c.pc.setRemoteDescription(s); await c.pc.setLocalDescription(await c.pc.createAnswer()); await frSammeln(c.pc); frFunk(po, { type: 'ANSWER', dst: von, payload: { sdp: { type: 'answer', sdp: c.pc.localDescription.sdp }, type: 'data', connectionId: cid, browser: 'chrome' } }); } catch { frWeg(c); }
+}
+function frSag(c, m) { if (c && c.k.readyState === 'open') try { c.k.send(JSON.stringify(m)); return true; } catch { } return false; }
+function frGesehen(c) { const f = frBei(c.id); if (!f) return false; f.zu = c.t; return true; }
+function frWeg(c) {
+  clearTimeout(c.frist); FR.W.delete(c.cid); if (c.tot) return; c.tot = 1; setTimeout(() => c.pc.close(), 60); if (FR.loes && FR.loes.po === c.po && !c.ok) frLoesEnde(c.grund || (c.pc.remoteDescription ? 'Die Verbindung zu deinem Freund kam nicht zustande. Versuch es noch einmal oder lass dir eine neue Einladung schicken.' : frStill(FR.loes.code)));
+  if (!c.still && c.id && FR.V.get(c.id) === c) { if (frGesehen(c)) frSpar(); FR.V.delete(c.id); setTimeout(frSoll, c.ade ? 0 : 1000 + Math.random() * 2000); frMalen(); }   // die Adresse beim Dienst geht wieder auf, und damit wird neu angerufen
+}
+// Beide beweisen sich gegenseitig ihr Geheimnis. Die Fingerabdrücke der Leitung gehen mit ein, damit sich niemand dazwischensetzen kann.
+async function frPost(c, m) {
+  if (c.tot) return; if (c.ok) return frReden(c, m); const L = [frFp(c.pc.localDescription), frFp(c.pc.remoteDescription)], fp = (c.ruf ? L : L.reverse()).join('/'), n = typeof m.n === 'string' && /^[2-9A-Z]{26}$/.test(m.n) ? m.n : ''; if (L.includes('')) return frWeg(c); if (c.ein) return frTausch(c, m, n, fp);
+  if (m.t === 'h1' && !c.ruf && !c.h && n) { c.h = 1; c.fn = n; frSag(c, { t: 'h2', n: c.n, m: await frSiegel(c.K, 'h2', n, c.n, fp) }); }
+  else if (m.t === 'h2' && c.ruf && !c.h && n) { c.h = 1; if (!await frStimmt(c.K, m.m, 'h2', c.n, n, fp)) return frWeg(c); frSag(c, { t: 'h3', m: await frSiegel(c.K, 'h3', c.n, n, fp) }); frFertig(c); }
+  else if (m.t === 'h3' && !c.ruf && c.h === 1) { c.h = 2; if (!await frStimmt(c.K, m.m, 'h3', c.fn, c.n, fp)) return frWeg(c); frFertig(c); } else frWeg(c);
+}
+// Einlösen: erst die Einladung beweisen, dann die Schlüssel zeigen, dann beweisen, dass man den privaten Teil dazu hat
+async function frTausch(c, m, n, fp) {
+  const ich = await frSchluessel(), pk = frPk(m.pk), gilt = () => !c.tot && frOffen().some(e => e.code === c.ein);
+  if (m.t === 'h1' && !c.ruf && !c.h && n) { c.h = 1; c.fn = n; if (!gilt()) return frWeg(c); frSag(c, { t: 'e2', n: c.n, pk: ich.pk, m: await frSiegel(c.K, 'e2', n, c.n, fp, ich.pk) }); }
+  else if (m.t === 'e2' && c.ruf && !c.h && n) {
+    c.h = 1; c.fn = n; if (!pk || pk === ich.pk || !await frStimmt(c.K, m.m, 'e2', c.n, n, fp, pk) || await frPfand(c.ein.slice(0, 20), pk) !== c.ein.slice(20)) { c.grund = 'Die Gegenseite konnte sich nicht ausweisen. Lass dir eine neue Einladung schicken.'; return frWeg(c); }
+    c.pk = pk; c.q = await frPaar(pk); frSag(c, { t: 'e3', pk: ich.pk, m: await frSiegel(c.K, 'e3', c.n, n, fp, ich.pk), f: await frSiegel(c.q.K, 'e3', c.n, n, fp) });
+  } else if (m.t === 'e3' && !c.ruf && c.h === 1) {
+    c.h = 2; if (!pk || pk === ich.pk || !await frStimmt(c.K, m.m, 'e3', c.fn, c.n, fp, pk)) return frWeg(c); const q = await frPaar(pk); if (!await frStimmt(q.K, m.f, 'e3', c.fn, c.n, fp)) return frWeg(c); const f = await frSiegel(q.K, 'e4', c.fn, c.n, fp);
+    if (!gilt()) return frWeg(c); const neu = !frBei(q.id); if (!frEintrag(pk, q.id, 'rein')) return frWeg(c); FR.weg.add(c.ein); const D = frD(); D.ei = D.ei.filter(e => e.code !== c.ein); Lager.save();   // ab hier ist die Einladung verbraucht
+    c.id = q.id; c.neu = neu; frSag(c, { t: 'e4', f }); frFertig(c); frSoll(); frMalen();
+  } else if (m.t === 'e4' && c.ruf && c.h === 1 && c.q) {
+    c.h = 2; if (!await frStimmt(c.q.K, m.f, 'e4', c.n, c.fn, fp) || c.tot) return frWeg(c); if (!frEintrag(c.pk, c.q.id, 'raus')) { c.grund = 'Deine Liste ist voll.'; return frWeg(c); }
+    c.id = c.q.id; frFertig(c); if (U.neu) U.neu.value = ''; frLoesEnde('Einladung eingelöst. Jetzt muss dein Freund dich nur noch annehmen.');
+  } else frWeg(c);
+}
+function frFertig(c) { if (c.tot) return; c.ok = 1; frIch(c); }
+const frText = t => String(t || '').replace(/[^\wäöüÄÖÜß .:-]/g, '').slice(0, 30), frLage = () => frText(H.lage());
+function frIch(c) { const f = frBei(c.id), s = f ? f.st : ''; frSag(c, { t: 'ich', name: s === 'ok' || s === 'raus' ? meinName() : '', sid: FR.sid, st: s === 'ok' ? frLage() : '', fr: s }); }   // wer noch nicht angenommen ist, erfährt nichts
+function frReden(c, m) {
+  const D = frD(), f = frBei(c.id); if (!f) return frWeg(c);
+  if (m.t === 'ich') {
+    const jetzt = Date.now(), z = FR.zahl.get(c.id) || { t: 0, n: 0 }; if (jetzt - z.t > 10000) { z.t = jetzt; z.n = 0; } FR.zahl.set(c.id, z); if (++z.n > 8) return;   // je Freund, nicht je Leitung
+    const name = sauber(m.name), alt = FR.V.get(c.id), war = f.name, warSt = f.st; c.sid = String(m.sid).slice(0, 20); c.lage = frText(m.st);
+    // Haben sich beide gleichzeitig angerufen, bleibt auf beiden Seiten dieselbe Leitung
+    const ich = FR.k ? FR.k.id : ''; if (alt && alt !== c) { if (alt.sid === c.sid && (alt.ruf ? ich : c.id) < (c.ruf ? ich : c.id)) return frWeg(c); FR.V.set(c.id, c); frWeg(alt); } const neu = !alt; FR.V.set(c.id, c); FR.W.delete(c.cid); clearTimeout(c.frist); if (neu) frSoll();
+    // Angenommen wird nur durch Tippen auf „Annehmen“. Was die Gegenseite über sich behauptet, macht aus einer Anfrage nie einen Freund.
+    if (m.name) f.name = name; if (f.st === 'rein' && c.neu) { c.neu = 0; frInfo(frName(f), 'möchte dein Freund sein' + (frGleich(f).length > 1 ? '. Du hast schon einen Freund mit diesem Namen' : '')); }
+    else if (f.st === 'raus' && (m.fr === 'ok' || m.fr === 'raus')) { f.st = 'ok'; FR.meldung = ''; frInfo(frName(f), 'ist jetzt dein Freund'); frIch(c); } else if (f.st === 'ok' && m.fr === 'rein') f.st = 'raus'; else if (f.st === 'ok' && neu && m.fr === 'ok') frInfo(frName(f), 'ist online');
+    c.beide = f.st === 'ok' && m.fr === 'ok'; if (f.st !== 'ok') delete f.w; if (neu) { f.zu = jetzt; frSpar(); } if (c.beide && H.daten && !c.holT) { c.holT = 1; frSag(c, { t: H.daten.art + '-hol' }); }
+    if (f.st === 'ok' && f.name) D.alt = D.alt.filter(n => n.toLowerCase() !== f.name.toLowerCase()); if (f.st !== warSt) Lager.save(); else if (f.name !== war) frSpar(); frMalen(); return;
+  }
+  if (FR.V.get(c.id) !== c) return; if (m.t === 'p') { const l = frText(m.st); if (l !== c.lage) { c.lage = l; frMalen(); } return; }
+  if (m.t === 'tschuess') { c.ade = 1; return frWeg(c); } if (m.t === 'nein') { const name = frName(f); c.ade = 1; D.L.splice(D.L.indexOf(f), 1); FR.meldung = f.st === 'raus' ? 'Deine Anfrage wurde abgelehnt.' : name + ' ist nicht mehr in deiner Liste.'; Lager.save(); frWeg(c); frMalen(); return; } if (f.st !== 'ok') return;
+  if (m.t === 'werte') { if (m.aus && c.beide && f.w) { delete f.w; Lager.save(); } return; }   // Bestwerte aus Edge Runner verwaltet Edge Runner. Nur die Bitte, sie zu löschen, gilt überall.
+  if (m.t === 'ein') { if (Date.now() - c.einT < 2000) return; c.einT = Date.now(); frSag(c, { t: 'ab', nr: m.nr | 0 }); frInfo(frName(f), 'wollte dich in Edge Runner einladen'); return; }   // Spielrunden gibt es hier nicht, also gleich absagen
+  if (H.daten && m.t === H.daten.art + '-hol') { c.dWill = 1; return; } if (H.daten && m.t === H.daten.art && c.beide) { const n = Date.now(); if (n - (c.dz || 0) > 60000) { c.dz = n; c.dn = 0; } if (++c.dn <= 24) { H.daten.nimm(c.id, obj(m.w)); frMalen(); } }
+}
+// Zusätzliche Werte des Spiels, etwa Bestwerte: nur an bestätigte Freunde und nur, wenn deren Fenster danach gefragt hat. Edge Runner überliest diese Nachrichten.
+function frDaten() {
+  if (!H.daten || !FR.V.size) return; const n = Date.now(), m = { t: H.daten.art, w: Lager.teil ? H.daten.mein() : {} }, s = JSON.stringify(m); if (s.length > 2800) return;
+  for (const c of FR.V.values()) if (c.dWill && c.beide && (frBei(c.id) || {}).st === 'ok' && c.dText !== s && n - (c.dT || 0) >= 3000 && frSag(c, m)) { c.dText = s; c.dT = n; }
+}
+
+// ── Liste ändern ──
+const frStill = code => frRest(code) < 0 ? 'Diese Einladung ist abgelaufen. Lass dir eine neue schicken.' : 'Niemand antwortet. Dein Freund muss das Spiel gerade offen haben. Ist die Einladung schon benutzt, brauchst du eine neue.';
+function frLoesEnde(text) { const l = FR.loes; if (!l) return; FR.loes = null; clearTimeout(l.uhr); FR.meldung = text; setTimeout(() => frPostenZu(l.po), 300); frMalen(); }
+async function frDazu(text) {
+  const code = frLesen(text); if (FR.loes) return; if (!code) return FR.meldung = frAltCode(text) ? 'Das ist ein alter Freundes-Code, der nicht mehr gilt. Lass dir eine neue Einladung schicken.' : 'Das ist keine Einladung. Füg den ganzen Link ein, den du bekommen hast.';
+  const ich = await frSchluessel(); if (await frPfand(code.slice(0, 20), ich.pk) === code.slice(20)) return FR.meldung = 'Das ist deine eigene Einladung. Schick sie deinem Freund.'; if (!FR.da) return FR.meldung = 'Deine Freundesliste läuft gerade in einem anderen Fenster. Lös die Einladung dort ein.'; if (frD().L.length >= FMAX) return FR.meldung = 'Deine Liste ist voll.';
+  for (const f of frD().L) if (f.st === 'ok' && await frPfand(code.slice(0, 20), f.pk) === code.slice(20)) return FR.meldung = frName(f) + ' ist schon dein Freund.'; if (FR.loes) return;
+  const q = await frEinKey(code), po = frPosten(frNeuAdr(), { loes: 1, ein: code, los: () => frAnruf(po, q.K, q.adr, '') }); FR.loes = { code, po, uhr: setTimeout(() => frLoesEnde('Der Dienst ist gerade nicht erreichbar. Versuch es gleich noch einmal.'), 30000) }; FR.meldung = 'Verbinde mit deinem Freund'; frMalen(); return '';
+}
+function frJa(f) { f = frBei(f.id); if (!f) return; f.st = 'ok'; if (f.name) frD().alt = frD().alt.filter(n => n.toLowerCase() !== f.name.toLowerCase()); Lager.save(); FR.meldung = frName(f) + ' ist jetzt dein Freund.'; const c = FR.V.get(f.id); if (c) frIch(c); frMalen(); }
+function frNein(f) { const D = frD(), c = FR.V.get(f.id); Lager.neuT.delete(f.id); D.L = D.L.filter(q => q.id !== f.id); Lager.save(); if (c) { c.ade = 1; frSag(c, { t: 'nein' }); setTimeout(() => frWeg(c), 100); } frSoll(); frMalen(); }
+function frInfo(name, text) { if (U.box && !U.verdeckt()) { FR.meldung = name + ' ' + text + '.'; frMalen(); } else H.info(name + ' ' + text); }
+
+// ── Anzeige ── Das Fenster baut sich selbst in den Kasten, den das Spiel dafür hat. Das Aussehen steht in dessen CSS (fk-…).
+const U = { verdeckt: () => true };
+const e = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+const knopf = (text, f, c = '') => { const b = e('button', 'fk-k ' + c, text); b.type = 'button'; b.onclick = () => { H.ton(); f(b); }; return b; };
+const frSeit = t => { const m = Math.floor(Math.max(0, Date.now() - t) / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24), z = (n, a, b) => 'vor ' + n + ' ' + (n === 1 ? a : b); return m < 1 ? 'gerade eben' : h < 1 ? z(m, 'Minute', 'Minuten') : d < 1 ? z(h, 'Stunde', 'Stunden') : d < 60 ? z(d, 'Tag', 'Tagen') : 'am ' + new Date(t).toLocaleDateString('de-DE'); };
+function bauen(box) {
+  U.box = box; U.verdeckt = () => !box.getClientRects().length; U.sperre = e('p', 'fk-warn'); U.aus = e('div', 'fk-teil'); U.an = e('div', 'fk-teil');
+  // Dein Name: Hat Edge Runner einen, gilt der überall. Ändern lässt er sich nur dort.
+  U.name = e('input'); U.name.type = 'text'; U.name.maxLength = 16; U.name.autocomplete = 'off'; U.name.spellcheck = false; const nz = e('label', 'fk-z', 'Dein Name '); nz.append(U.name); U.nameFest = e('p', 'fk-klein'); U.nameZeile = nz;
+  U.name.oninput = () => H.nenne(U.name.value.slice(0, 16)); U.name.onchange = () => { for (const c of FR.V.values()) frIch(c); };
+  U.warte = e('p', '', 'Du hast eine Einladung bekommen. Schalte zuerst die Freundesliste ein, danach kannst du sie einlösen.'); U.ein = knopf('Freundesliste einschalten', einschalten, 'fk-haupt'); U.geht = e('p', 'fk-warn');
+  U.aus.append(U.warte, e('p', '', 'Alle Spiele hier teilen sich eine Freundesliste. Du lädst jemanden nur einmal ein und siehst überall, ob er online ist und was er spielt.'), U.ein, U.geht, e('p', 'fk-klein', 'Dein Name, dein Schlüssel und deine Liste bleiben in diesem Browser gespeichert. Den ersten Kontakt vermittelt der kostenlose Dienst PeerJS, danach redet ihr direkt miteinander. Der Dienst und deine Freunde können dabei deine Internet-Adresse sehen. Schick Einladungen nur Leuten, die du kennst.'));
+  U.stand = e('p', 'fk-klein'); U.liste = e('div'); U.link = e('input'); U.link.type = 'text'; U.link.readOnly = true; U.link.onfocus = () => U.link.select(); U.zeit = e('span', 'fk-klein');
+  U.kop = knopf('', () => frSchicken()); U.neue = knopf('Neue Einladung', () => frSchicken(true)); U.zur = knopf('Zurückziehen', frZurueckziehen); const z1 = e('div', 'fk-z'); z1.append(U.link, U.kop, U.neue, U.zur, U.zeit);
+  U.neu = e('input'); U.neu.type = 'text'; U.neu.maxLength = 200; U.neu.autocomplete = 'off'; U.neu.spellcheck = false; U.neu.placeholder = 'Link einfügen'; const dazu = async () => { try { await frDazu(U.neu.value); } catch { FR.meldung = 'Das hat nicht geklappt. Lade die Seite einmal neu.'; } frMalen(); }; U.neu.onkeydown = q => { if (q.code === 'Enter') dazu(); }; U.los = knopf('Einlösen', dazu); const z2 = e('div', 'fk-z'); z2.append(U.neu, U.los);
+  U.an.append(U.stand, U.liste, e('b', '', 'Freund einladen'), z1, e('p', 'fk-klein', 'Eine Einladung gilt 30 Minuten und nur für eine Person. Beim Einlösen müsst ihr beide online sein.'), e('b', '', 'Einladung einlösen'), z2, knopf('Freundesliste ausschalten', () => { frD().an = 0; Lager.save(); frHalt('aus'); }, 'fk-leise'), e('span', 'fk-klein', ' Gilt auch in den anderen Spielen.'));
+  U.meld = e('p', 'fk-meld'); U.meld.setAttribute('role', 'status'); box.textContent = ''; box.append(nz, U.nameFest, U.sperre, U.meld, U.aus, U.an);
+}
+function einschalten() {
+  if (!Lager.name && !nameOk(H.name())) { U.geht.textContent = 'Trag noch deinen Namen ein, damit dich deine Freunde erkennen.'; U.name.focus(); return; }
+  if (!Lager.holen()) return frMalen(); U.geht.textContent = ''; frD().an = 1; Lager.save(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); frMalen(); frAn();
+}
+async function frSchicken(neu) {
+  try { if (neu || !frZeig()) await frEinladung(); frMalen(); let ok = false; try { await navigator.clipboard.writeText(U.link.value); ok = true; } catch { U.link.focus(); U.link.select(); try { ok = document.execCommand('copy'); } catch { } } FR.meldung = ok ? 'Der Link ist kopiert. Schick ihn jetzt ab.' : 'Kopier den Link und schick ihn ab.'; } catch (x) { FR.meldung = x.message; } frMalen();
+}
+function frEiMalen() {
+  if (FR.zeig === undefined) FR.zeig = (frOffen().at(-1) || {}).code || ''; const q = frZeig(), n = frOffen().length - (q ? 1 : 0), s = q ? Math.ceil((q.bis - Date.now()) / 1000) : 0; U.link.hidden = !q; U.link.value = q ? frLink(q.code) : ''; U.kop.textContent = q ? 'Link kopieren' : 'Einladung erstellen'; U.neue.hidden = !q; U.zur.hidden = !q && n < 1; U.zur.textContent = n + !!q > 1 ? 'Alle zurückziehen' : 'Zurückziehen'; U.los.disabled = !!FR.loes;
+  const po = q && [...FR.P.values()].find(p => p.ein === q.code && !p.loes); U.zeit.textContent = [q ? po && po.belegt ? 'Blockiert, erstell eine neue' : `Noch ${s / 60 | 0}:${String(s % 60).padStart(2, '0')} gültig` : '', n > 0 ? n + ' weitere offen' : ''].filter(Boolean).join(', ');
+}
+function frMalen() {
+  H.neu(); if (!U.box || U.verdeckt()) return; const D = frD(), geht = frGeht(), zu = !!Lager.sperre;
+  U.nameZeile.hidden = !!Lager.name; U.nameFest.hidden = !Lager.name; U.nameFest.textContent = Lager.name ? `Deine Freunde sehen dich als „${Lager.name}“. Ändern kannst du das in Edge Runner.` : ''; if (document.activeElement !== U.name) U.name.value = H.name();
+  U.sperre.hidden = !zu && !Lager.voll; U.sperre.textContent = Lager.sperre === 'speicher' ? 'Dieser Browser sperrt den Speicher. Ohne ihn geht die Freundesliste nicht.' : zu ? 'Deine Freundesliste liegt in einem Format, das diese Seite nicht kennt. Sie bleibt unangetastet. Öffne einmal Edge Runner und lade danach diese Seite neu.' : 'Der Speicher dieses Browsers ist voll. Die letzte Änderung an der Freundesliste ist nicht gesichert.';
+  U.aus.hidden = zu || !!D.an; U.an.hidden = zu || !D.an; U.ein.disabled = !geht; if (!geht) U.geht.textContent = 'Dein Browser erlaubt das hier nicht. Öffne das Spiel über seine Internetseite, dann geht es.'; U.warte.hidden = !frLesen(U.neu.value); U.meld.textContent = zu ? '' : FR.meldung; U.meld.hidden = !U.meld.textContent; if (zu || !D.an) return;
+  U.stand.textContent = { sucht: 'Verbinde', weg: 'Keine Verbindung zum Dienst. Ich versuche es weiter.', doppelt: 'Deine Freundesliste läuft gerade in einem anderen Fenster, zum Beispiel in Edge Runner. Wer online ist, siehst du dort.' }[FR.stand] || ''; U.stand.hidden = !U.stand.textContent; frEiMalen();
+  const fern = FR.stand === 'doppelt', rang = f => f.st === 'rein' ? 0 : f.st === 'raus' ? 3 : FR.V.has(f.id) ? 1 : 2, E = U.liste, alte = H.alte ? H.alte.liste() : []; E.textContent = ''; if (!D.L.length && !D.alt.length && !alte.length) E.append(e('p', 'fk-klein', 'Noch keine Freunde. Schick jemandem eine Einladung.'));
+  const zeile = (name, text, da) => { const z = e('div', 'fk-f' + (da ? ' da' : '')), n = e('div', 'fk-n'); n.append(e('b', '', name), e('span', 'fk-klein', text)); z.append(n); E.append(z); return z; };
+  for (const f of D.L.slice().sort((a, b) => rang(a) - rang(b) || frName(a).localeCompare(frName(b), 'de'))) {
+    const c = f.st === 'ok' && FR.V.get(f.id), l = c && c.lage, z = zeile(frName(f), f.st === 'rein' ? 'möchte dein Freund sein' : f.st === 'raus' ? 'Anfrage offen' : c ? 'Online' + (l ? ', ' + l[0].toLowerCase() + l.slice(1) : '') : (fern ? '' : 'Offline') + (f.zu ? (fern ? 'Zuletzt gesehen ' : ', zuletzt gesehen ') + frSeit(f.zu) : ''), c);
+    if (f.st === 'rein') { z.append(knopf('Annehmen', () => frJa(f), 'fk-haupt'), knopf('Ablehnen', () => frNein(f))); continue; }
+    const x = knopf(FR.frag === f.id ? 'Wirklich entfernen?' : 'Entfernen', () => { if (FR.frag === f.id) { FR.frag = ''; return frNein(f); } FR.frag = f.id; setTimeout(() => { if (FR.frag === f.id) { FR.frag = ''; frMalen(); } }, 3000); frMalen(); }, 'fk-leise'); x.setAttribute('aria-label', frName(f) + ' entfernen'); z.append(x);
+  }
+  for (const [L, weg] of [[D.alt, n => { frD().alt = frD().alt.filter(q => q !== n); Lager.save(); }], [alte, n => H.alte.weg(n)]]) for (const name of L) zeile(name, 'Bitte neu einladen').append(knopf('Entfernen', () => { weg(name); frMalen(); }, 'fk-leise'));
+}
+function frTick() {   // jede Sekunde: Lebenszeichen, Status, abgelaufene Einladungen
+  const n = Date.now(), lage = frLage(), neu = lage !== FR.st; FR.st = lage; FR.tk = (FR.tk || 0) + 1; if (Lager.sperre) { if (FR.da) frHalt('aus'); return; }
+  if (!frD().an) { if (FR.da) frHalt('aus'); return; }   // auch, wenn ein anderes Fenster ausgeschaltet hat
+  if (frBleibt()) FR.zuT = 0; else if (FR.da) { FR.zuT = FR.zuT || n; if (n - FR.zuT > 3000) { frHalt('ruht'); return; } }
+  if (!FR.da && ['aus', 'ruht'].includes(FR.stand) && frBleibt()) frAn();
+  for (const c of [...FR.V.values()]) { if (n - c.t > 40000) frWeg(c); else if (neu || FR.tk % 8 === 0) frSag(c, { t: 'p', st: (frBei(c.id) || {}).st === 'ok' ? lage : '' }); } if (n - (FR.hb || 0) > 5000) { FR.hb = n; for (const po of FR.P.values()) frFunk(po, { type: 'HEARTBEAT' }); }
+  const D = frD(), O = frOffen(); if (O.length !== D.ei.length) { if (FR.zeig && D.ei.some(q => q.code === FR.zeig && q.bis <= n)) FR.meldung = 'Deine Einladung ist abgelaufen. Erstell bei Bedarf eine neue.'; D.ei = O; Lager.save(); frMalen(); } else if (U.box && !U.verdeckt()) frEiMalen(); frFremdWeg(); frSoll(); frRufen(); frDaten();
+}
+return {
+  // spiel: { name, nenne, lage, info, neu, ton, auf } und wahlweise daten { art, mein, nimm } und alte { liste, weg }
+  start(spiel, box) {
+    H = { ...H, ...spiel }; Lager.holen(); bauen(box);
+    addEventListener('storage', q => { if (q.key !== Lager.key && q.key !== null) return; Lager.fremd(q.oldValue); frMalen(); frAn(); });
+    addEventListener('pagehide', () => { if (FR.da || FR.spT) frHalt('ruht'); }); addEventListener('pageshow', q => { if (q.persisted) { Lager.holen(); frAn(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return; Lager.holen(); frMalen(); if (!frD().an) return; frAn(); for (const po of FR.P.values()) if (!po.ws && !po.belegt) { clearTimeout(po.uhr); po.warte = 0; frWaehl(po); } });
+    // Einladung geöffnet: Fenster mit eingetragenem Link zeigen. Gesendet wird erst auf Knopfdruck.
+    const hash = () => { if (!/#freund=/i.test(location.hash)) return; const c = frLesen(location.hash); history.replaceState(null, '', location.pathname + location.search); if (!c) return; H.auf(); U.neu.value = frLink(c); FR.meldung = frRest(c) < 0 ? 'Diese Einladung ist abgelaufen. Lass dir eine neue schicken.' : frD().an ? 'Deine Einladung ist schon eingetragen. Tipp auf Einlösen.' : ''; frMalen(); }; hash(); addEventListener('hashchange', hash);
+    setInterval(frTick, 1000); frMalen(); frAn();
+  },
+  zeigen() { FR.meldung = ''; Lager.holen(); frRufen(true); frMalen(); },
+  liste: () => frD().L.filter(f => f.st === 'ok').map(f => ({ id: f.id, name: frName(f), online: FR.V.has(f.id) })),
+  zahlen() { const L = frD().L; return { an: !!frD().an && !Lager.sperre, online: L.filter(f => f.st === 'ok' && FR.V.has(f.id)).length, anfragen: L.filter(f => f.st === 'rein').length }; },
+  gelesen: () => !Lager.sperre, Lager, FR
+};
+})();
+</script>
 <script>
 // Erst wählen, dann starten. Doppelklick oder Enter auf der gewählten Kachel startet direkt.
 const spiele = [...document.querySelectorAll('.spiel')], start = document.getElementById('start');
@@ -136,6 +480,7 @@ for (const s of spiele) {
   s.addEventListener('dblclick', () => location.href = s.href);
 }
 addEventListener('keydown', e => {
+  if (fenster.open) return; // Tasten im Freunde-Fenster steuern die Kacheln nicht
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   const i = spiele.findIndex(s => s.classList.contains('an'));
   const s = spiele[(i + (e.key === 'ArrowRight' ? 1 : spiele.length - 1)) % spiele.length];
@@ -143,6 +488,28 @@ addEventListener('keydown', e => {
 });
 let gemerkt = ''; try { gemerkt = localStorage.getItem('playtests.wahl'); } catch { }
 waehle(spiele.find(s => s.dataset.name === gemerkt) || spiele[0]);
+
+// Freunde-Fenster. Der eigene Name liegt in einem eigenen kleinen Speicher, die Liste verwaltet allein der Baustein.
+const fenster = document.getElementById('fenster'), info = document.getElementById('info');
+const meinEintrag = () => { try { return JSON.parse(localStorage.getItem('playtests.v1')) || {}; } catch { return {}; } };
+function oeffne() { if (!fenster.open) fenster.showModal(); info.textContent = ''; Freunde.zeigen(); }
+document.getElementById('freunde').addEventListener('click', oeffne);
+document.getElementById('zu').addEventListener('click', () => fenster.close());
+// Klick daneben schließt. Beginnt der Druck im Fenster (Text markieren), bleibt es offen.
+let daneben = false;
+const ausserhalb = e => { const r = fenster.getBoundingClientRect(); return e.target === fenster && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+fenster.addEventListener('pointerdown', e => daneben = ausserhalb(e));
+fenster.addEventListener('click', e => { if (daneben && ausserhalb(e)) fenster.close(); daneben = false; });
+let infoUhr = 0;
+Freunde.start({
+  name: () => String(meinEintrag().name || ''),
+  nenne: n => { try { localStorage.setItem('playtests.v1', JSON.stringify({ ...meinEintrag(), name: n })); } catch { } },
+  lage: () => 'Auf der Startseite',
+  info: text => { info.textContent = text; clearTimeout(infoUhr); infoUhr = setTimeout(() => info.textContent = '', 5000); },
+  neu: () => { const z = Freunde.zahlen(); document.getElementById('freunde-n').textContent = !z.an ? '' : z.anfragen ? `${z.anfragen} ${z.anfragen === 1 ? 'Anfrage' : 'Anfragen'}` : z.online ? `${z.online} online` : ''; },
+  ton() { },
+  auf: oeffne
+}, document.getElementById('fbox'));
 </script>
 </body>
 </html>
