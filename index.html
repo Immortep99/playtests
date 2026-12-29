@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bESR8Dpj3+cibH+tH6Qf8m4muDdtuC3txLGvCxNkLUM=' 'sha256-GDKRRy9z1KwUtg0pJUSTc6ElxnZjXXv9F/PeBfGxwww='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src 'self'; script-src 'sha256-bESR8Dpj3+cibH+tH6Qf8m4muDdtuC3txLGvCxNkLUM=' 'sha256-qFjXceUEwVZfNx/cvo38IrzmN7jyWNQ1yeBpKwyo/8U='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playtests: Spiele im Browser</title>
 <meta name="description" content="Spiele direkt im Browser. Spiel wählen und losspielen, ohne Installation.">
@@ -17,7 +17,7 @@
 <style>
 :root{--gelb:#ffc83d;--tinte:#17130c;--hell:#fff;--akzent:#ffc83d}
 *{box-sizing:border-box}
-body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#0b0d13;color:var(--hell);font:18px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:#0b0d13;color:var(--hell);font:18px/1.45 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,48px) clamp(10px,1.6vh,18px)}
 h1{margin:0;font-size:clamp(34px,4.6vw,62px);line-height:1;letter-spacing:-.01em}
 h1 i{font-style:normal;color:var(--gelb)}
@@ -28,35 +28,44 @@ header p{margin:0 0 0 auto;color:#aab1bf}
 #freunde-n{background:var(--gelb);color:var(--tinte);font-size:14px;padding:1px 8px}
 #freunde:hover #freunde-n{background:var(--tinte);color:var(--gelb)}
 #freunde-n:empty{display:none}
-/* Kacheln: die gewählte wird breit und hell, die anderen treten zurück. Für ein weiteres Spiel einen Block kopieren. */
-main{flex:1;min-height:0;display:flex;gap:clamp(10px,1.2vw,18px);padding:0 clamp(16px,3vw,48px)}
-.spiel{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer;color:var(--hell);text-decoration:none;background:#10131a;isolation:isolate;border:4px solid transparent;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1),border-color .25s,filter .35s;filter:saturate(.35) brightness(.55)}
-/* Am PC zwei Reihen: .umbruch steht nach der sechsten Kachel und beginnt die zweite Reihe */
-.umbruch{display:none}
-@media (min-width:901px) and (min-height:561px){main{flex-wrap:wrap;align-content:flex-start}.umbruch{display:block;flex:0 0 100%;height:0;margin-top:calc(-1*clamp(10px,1.2vw,18px))}.spiel{height:calc(50% - clamp(10px,1.2vw,18px)/2)}main h2{font-size:clamp(21px,1.8vw,46px)}main .text{padding:clamp(10px,1vw,28px)}}
-.spiel:hover{filter:saturate(.8) brightness(.8)}
-.spiel.an{flex-grow:2.3;filter:none;border-color:var(--akzent);box-shadow:0 0 44px -10px var(--akzent)}
-.spiel:focus-visible{outline:3px solid var(--hell);outline-offset:3px}
-.spiel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;animation:wechsel 24s infinite}
-.spiel img:nth-of-type(2){animation-delay:6s}.spiel img:nth-of-type(3){animation-delay:12s}.spiel img:nth-of-type(4){animation-delay:18s}
-@keyframes wechsel{0%{opacity:0}4%,25%{opacity:1}29%,100%{opacity:0}}
-.spiel img:first-of-type{animation-name:erstes}
-@keyframes erstes{0%,25%{opacity:1}29%,96%{opacity:0}100%{opacity:1}}
-.spiel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,15,.92),rgba(8,10,15,.55) 36%,transparent 68%)}
-.haken{position:absolute;right:14px;top:14px;background:var(--akzent);color:var(--tinte);font-weight:700;padding:6px 14px;opacity:0;transform:translateY(-10px);transition:.25s}
-.an .haken{opacity:1;transform:none}
-.text{width:100%;padding:clamp(16px,2.4vw,40px)}
-h2{margin:0 0 6px;font-size:clamp(34px,4.6vw,86px);line-height:.92;letter-spacing:-.01em}
-.text p{margin:0;max-width:52ch;font-size:clamp(15px,1.2vw,19px);display:none}
-.an .text p{display:block}
-.text .braucht{margin-top:8px;font-size:15px;color:#c3c8d2}
-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;padding:clamp(14px,2.6vh,28px) 16px}
-#start{display:flex;align-items:center;gap:16px;min-width:min(100%,380px);justify-content:center;background:var(--akzent);color:var(--tinte);text-decoration:none;font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1;padding:22px 48px;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);transition:filter .18s,transform .18s,background .3s}
+/* Tabs, Bühne mit Vorführszene, Karten */
+main{width:min(1280px,100%);margin:0 auto;padding:0 clamp(16px,3vw,40px) 48px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#tabs button{font:inherit;font-weight:700;color:#c3c8d2;background:#151a25;border:2px solid transparent;padding:8px 20px;cursor:pointer}
+#tabs button[aria-pressed=true]{background:var(--gelb);color:var(--tinte)}
+#tabs button:focus-visible{outline:3px solid var(--hell);outline-offset:2px}
+#buehne{display:grid;grid-template-columns:1.7fr 1fr;border:3px solid var(--akzent);box-shadow:0 0 44px -16px var(--akzent);background:#10131a}
+#szene{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
+#szene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+#szene img.da{opacity:1;animation:fahrt 7s ease-out both}
+@keyframes fahrt{from{transform:scale(1)}to{transform:scale(1.09)}}
+#infos{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:clamp(16px,2.4vw,36px)}
+#infos h2{margin:0;font-size:clamp(32px,3.6vw,58px);line-height:.95}
+#infos p{margin:0}
+.braucht{font-size:15px;color:#aab1bf}
+#start{display:flex;align-items:center;gap:14px;background:var(--akzent);color:var(--tinte);text-decoration:none;font-weight:700;font-size:24px;padding:12px 30px}
 #start::before{content:"";border:solid transparent;border-width:.42em 0 .42em .68em;border-left-color:currentColor}
-#start:hover{filter:brightness(1.12);transform:scale(1.03)}
-#start:focus-visible{filter:brightness(1.2)}
-#wahl{color:#aab1bf}
-#wahl b{color:var(--hell)}
+#start:hover{filter:brightness(1.12)}
+#start:focus-visible{outline:3px solid var(--hell);outline-offset:3px}
+#punkte{display:flex;gap:8px}
+#punkte i{width:26px;height:4px;background:#323a4a}
+#punkte i.da{background:var(--akzent)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.spiel{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;color:var(--hell);text-decoration:none;background:#10131a;border:3px solid transparent;isolation:isolate}
+.spiel[hidden]{display:none}
+.spiel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.spiel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,10,15,.92),transparent 62%)}
+.spiel:hover img{transform:scale(1.07)}
+.spiel.an{border-color:var(--akzent)}
+.spiel:focus-visible{outline:3px solid var(--hell);outline-offset:3px}
+.spiel .text{position:absolute;left:14px;bottom:10px;right:14px}
+.spiel h2{margin:0;font-size:28px;line-height:1}
+.spiel p{display:none}
+main>h3{margin:40px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:18px;color:#aab1bf}
+.neben .spiel{aspect-ratio:16/6;filter:saturate(.6) brightness(.85)}
+.neben .spiel:hover,.neben .spiel.an{filter:none}
+.neben{grid-template-columns:repeat(auto-fill,minmax(260px,360px))}
+@media (max-width:820px){#buehne{grid-template-columns:1fr}.raster{grid-template-columns:repeat(2,1fr)}.spiel h2{font-size:22px}}
 /* Freunde-Fenster. Den Inhalt (fk-…) baut der gemeinsame Freunde-Baustein selbst. */
 #fenster{width:min(560px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:2px solid var(--gelb);background:#10131a;color:var(--hell);overflow:hidden}
 #fenster[open]{display:flex;flex-direction:column}
@@ -86,165 +95,77 @@ html:has(#fenster[open]){overflow:hidden}
 @media(max-width:760px){
  header p{order:3;width:100%;margin:6px 0 0}
  body{height:auto;min-height:100dvh}
- main{flex-direction:column}
- .spiel{flex:none;height:28vh;min-height:190px}
- .spiel.an{height:46vh;min-height:320px}
- footer{position:sticky;bottom:0;background:rgba(11,13,19,.95)}
 }
-@media(prefers-reduced-motion:reduce){.spiel,.haken,#start{transition:none}.spiel img{animation:none}.spiel img:first-of-type{opacity:1}}
+@media(prefers-reduced-motion:reduce){#szene img,.spiel img{animation:none!important;transition:none}}
 </style>
 </head>
 <body>
 <header><h1>Play<i>tests</i></h1><p>Spiel wählen, dann starten. Läuft direkt im Browser.</p><button type="button" id="freunde" aria-haspopup="dialog">Freunde <span id="freunde-n"></span></button></header>
 <main>
-
-<a class="spiel an" href="../edge-runner/" data-name="Edge Runner" data-farbe="#ffc83d">
- <img src="bilder/edge-runner-party.webp" alt="" style="object-position:48% 60%">
- <img src="bilder/edge-runner-nordlicht.webp" alt="">
- <img src="bilder/edge-runner-azul.webp" alt="">
- <img src="bilder/edge-runner-resonanz.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Edge Runner</h2>
-  <p>Surfe über Rampen, rase im Takt durch einen Tunnel oder renn gegen Freunde um die Wette.</p>
-  <p class="braucht">Am PC mit Maus und Tastatur, auf dem Handy mit Touch. Party für bis zu acht Leute.</p>
- </div>
+<nav id="tabs" aria-label="Kategorien">
+ <button type="button" data-kat="alle" aria-pressed="true">Alle</button>
+ <button type="button" data-kat="action" aria-pressed="false">Action</button>
+ <button type="button" data-kat="arcade" aria-pressed="false">Arcade &amp; Knobeln</button>
+ <button type="button" data-kat="karten" aria-pressed="false">Karten &amp; Taktik</button>
+</nav>
+<section id="buehne" aria-live="polite">
+ <div id="szene"><img alt=""><img alt=""></div>
+ <div id="infos"><h2></h2><p></p><p class="braucht"></p><a id="start" href="../edge-runner/">Spiel starten</a><div id="punkte"></div></div>
+</section>
+<section id="haupt" class="raster">
+<a class="spiel" href="../edge-runner/" data-name="Edge Runner" data-farbe="#ffc83d" data-kat="action" data-bilder="[[&quot;bilder/edge-runner-party.webp?v=27af550f&quot;, &quot;object-position:48% 60%&quot;], [&quot;bilder/edge-runner-nordlicht.webp?v=f504ca97&quot;, &quot;&quot;], [&quot;bilder/edge-runner-azul.webp?v=55d925e8&quot;, &quot;&quot;], [&quot;bilder/edge-runner-resonanz.webp?v=6b4f67d4&quot;, &quot;&quot;]]">
+ <img src="bilder/edge-runner-party.webp?v=27af550f" alt="" style="object-position:48% 60%" loading="lazy" decoding="async">
+ <div class="text"><h2>Edge Runner</h2><p>Surfe über Rampen, rase im Takt durch einen Tunnel oder renn gegen Freunde um die Wette.</p><p class="braucht">Am PC mit Maus und Tastatur, auf dem Handy mit Touch. Party für bis zu acht Leute.</p></div>
 </a>
-
-<a class="spiel" href="../strikeforce/" data-name="Strikeforce" data-farbe="#ff8a3d">
- <img src="bilder/strikeforce-zitadelle.webp" alt="">
- <img src="bilder/strikeforce-staubhof.webp" alt="">
- <img src="bilder/strikeforce-frachtdeck.webp" alt="">
- <img src="bilder/strikeforce-betonwerk.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Strikeforce</h2>
-  <p>Arena-Shooter mit Wellen-Überleben, Team-Gefechten, Taktikrunden und vielen Waffen.</p>
-  <p class="braucht">Nur am PC mit Maus und Tastatur. Allein gegen Bots oder mit Freunden.</p>
- </div>
+<a class="spiel" href="../strikeforce/" data-name="Strikeforce" data-farbe="#ff8a3d" data-kat="action" data-bilder="[[&quot;bilder/strikeforce-zitadelle.webp?v=728c397f&quot;, &quot;&quot;], [&quot;bilder/strikeforce-staubhof.webp?v=a0440e98&quot;, &quot;&quot;], [&quot;bilder/strikeforce-frachtdeck.webp?v=69186f96&quot;, &quot;&quot;], [&quot;bilder/strikeforce-betonwerk.webp?v=6140473e&quot;, &quot;&quot;]]">
+ <img src="bilder/strikeforce-zitadelle.webp?v=728c397f" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Strikeforce</h2><p>Arena-Shooter mit Wellen-Überleben, Team-Gefechten, Taktikrunden und vielen Waffen.</p><p class="braucht">Nur am PC mit Maus und Tastatur. Allein gegen Bots oder mit Freunden.</p></div>
 </a>
-
-<a class="spiel" href="../donnerbuechse/" data-name="Donnerbüchse" data-farbe="#ff6a3d">
- <img src="bilder/donnerbuechse-1.webp" alt="">
- <img src="bilder/donnerbuechse-2.webp" alt="">
- <img src="bilder/donnerbuechse-3.webp" alt="">
- <img src="bilder/donnerbuechse-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Donner&shy;büchse</h2>
-  <p>Euer Dampfzug flieht vor der Nacht: Kohle schaufeln, Gegner vom Deck fegen, Wagen anhängen und fünf Bosse schlagen. Jede Fahrt anders, dazu Endlos und Zugduell.</p>
-  <p class="braucht">Am PC und auf dem Handy. Allein mit Computer-Mannschaft oder zu acht mit Freunden.</p>
- </div>
+<a class="spiel" href="../donnerbuechse/" data-name="Donnerbüchse" data-farbe="#ff6a3d" data-kat="action" data-bilder="[[&quot;bilder/donnerbuechse-1.webp?v=179d6a08&quot;, &quot;&quot;], [&quot;bilder/donnerbuechse-2.webp?v=920b6599&quot;, &quot;&quot;], [&quot;bilder/donnerbuechse-3.webp?v=8432be7b&quot;, &quot;&quot;], [&quot;bilder/donnerbuechse-4.webp?v=282d27d5&quot;, &quot;&quot;]]">
+ <img src="bilder/donnerbuechse-1.webp?v=179d6a08" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Donner&shy;büchse</h2><p>Euer Dampfzug flieht vor der Nacht: Kohle schaufeln, Gegner vom Deck fegen, Wagen anhängen und fünf Bosse schlagen. Jede Fahrt anders, dazu Endlos und Zugduell.</p><p class="braucht">Am PC und auf dem Handy. Allein mit Computer-Mannschaft oder zu acht mit Freunden.</p></div>
 </a>
-
-<a class="spiel" href="../nachtwache/" data-name="Nachtwache" data-farbe="#ffb347">
- <img src="bilder/nachtwache-1.webp" alt="">
- <img src="bilder/nachtwache-2.webp" alt="">
- <img src="bilder/nachtwache-3.webp" alt="">
- <img src="bilder/nachtwache-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Nacht&shy;wache</h2>
-  <p>Der Zug liegt im Wald fest: Halte 15 Minuten durch, bis der Morgen graut. Sammle Waffen, Talente und Anbauten und schlage die fünf Bosse aus der Donnerbüchse.</p>
-  <p class="braucht">Am PC und auf dem Handy. Mit Seed-Codes und Scoreboard.</p>
- </div>
+<a class="spiel" href="../nachtwache/" data-name="Nachtwache" data-farbe="#ffb347" data-kat="action" data-bilder="[[&quot;bilder/nachtwache-1.webp?v=29226e9a&quot;, &quot;&quot;], [&quot;bilder/nachtwache-2.webp?v=b551115b&quot;, &quot;&quot;], [&quot;bilder/nachtwache-3.webp?v=6b9e6652&quot;, &quot;&quot;], [&quot;bilder/nachtwache-4.webp?v=dd34bcfb&quot;, &quot;&quot;]]">
+ <img src="bilder/nachtwache-1.webp?v=29226e9a" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Nacht&shy;wache</h2><p>Der Zug liegt im Wald fest: Halte 15 Minuten durch, bis der Morgen graut. Sammle Waffen, Talente und Anbauten und schlage die fünf Bosse aus der Donnerbüchse.</p><p class="braucht">Am PC und auf dem Handy. Mit Seed-Codes und Scoreboard.</p></div>
 </a>
-
-<a class="spiel" href="../stapelfehde/" data-name="Stapelfehde" data-farbe="#e0a33c">
- <img src="bilder/stapelfehde-1.webp" alt="">
- <img src="bilder/stapelfehde-2.webp" alt="">
- <img src="bilder/stapelfehde-3.webp" alt="">
- <img src="bilder/stapelfehde-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Stapelfehde</h2>
-  <p>Einkaufen, stapeln, kämpfen lassen: 60 Gegenstände, zehn Charaktere und acht Türme, von denen einer stehen bleibt. Allein oder mit Freunden.</p>
-  <p class="braucht">Am PC und auf dem Handy. Maus oder Touch.</p>
- </div>
+<a class="spiel" href="../kreuzfeuer/" data-name="Kreuzfeuer" data-farbe="#ff5a1f" data-kat="action" data-bilder="[[&quot;bilder/kreuzfeuer-2.webp?v=09f41d3c&quot;, &quot;&quot;], [&quot;bilder/kreuzfeuer-3.webp?v=6b895617&quot;, &quot;&quot;], [&quot;bilder/kreuzfeuer-1.webp?v=4ab3a3bd&quot;, &quot;&quot;], [&quot;bilder/kreuzfeuer-4.webp?v=2c79c687&quot;, &quot;&quot;]]">
+ <img src="bilder/kreuzfeuer-2.webp?v=09f41d3c" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Kreuzfeuer</h2><p>Bomben legen, Kisten sprengen, übrig bleiben: zwölf Karten, 13 Extras und Bots in drei Stärken. Mit Freunden bis zu acht Leute.</p><p class="braucht">Am PC und auf dem Handy. Tastatur, Gamepad oder Touch.</p></div>
 </a>
-<a class="spiel" href="../kreuzfeuer/" data-name="Kreuzfeuer" data-farbe="#ff5a1f">
- <img src="bilder/kreuzfeuer-2.webp" alt="">
- <img src="bilder/kreuzfeuer-3.webp" alt="">
- <img src="bilder/kreuzfeuer-1.webp" alt="">
- <img src="bilder/kreuzfeuer-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Kreuzfeuer</h2>
-  <p>Bomben legen, Kisten sprengen, übrig bleiben: zwölf Karten, 13 Extras und Bots in drei Stärken. Mit Freunden bis zu acht Leute.</p>
-  <p class="braucht">Am PC und auf dem Handy. Tastatur, Gamepad oder Touch.</p>
- </div>
+<a class="spiel" href="../chick-rescue/" data-name="Chick Rescue" data-farbe="#ffd23f" data-kat="arcade" data-bilder="[[&quot;bilder/chick-rescue-1.webp?v=cf01c3e6&quot;, &quot;&quot;], [&quot;bilder/chick-rescue-2.webp?v=fa8e2589&quot;, &quot;&quot;], [&quot;bilder/chick-rescue-3.webp?v=b34d9ae9&quot;, &quot;&quot;], [&quot;bilder/chick-rescue-4.webp?v=e4cd8858&quot;, &quot;&quot;]]">
+ <img src="bilder/chick-rescue-1.webp?v=cf01c3e6" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Chick Rescue</h2><p>Zerschlage die Stapel und befreie die Küken. Level zum Freispielen oder direkt Endlos, mit einstellbar vielen Power-Ups.</p><p class="braucht">Am PC und auf dem Handy. Maus, Finger oder Tastatur.</p></div>
 </a>
-<i class="umbruch"></i>
-
-<a class="spiel" href="../letzte-karte/" data-name="Letzte Karte" data-farbe="#ffc93c">
- <img src="bilder/letzte-karte-1.webp" alt="">
- <img src="bilder/letzte-karte-2.webp" alt="">
- <img src="bilder/letzte-karte-3.webp" alt="">
- <img src="bilder/letzte-karte-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Letzte Karte</h2>
-  <p>Ablegen, Farben wünschen, Freunde ärgern: das Kartenspiel mit einstellbaren Hausregeln, zwölf Zusatzkarten, bis zu acht Farben und acht Spieltischen. Zwei bis acht Leute.</p>
-  <p class="braucht">Am PC und auf dem Handy. Allein gegen Bots oder mit Freunden.</p>
- </div>
+<a class="spiel" href="../schaedeltempel/" data-name="Schädeltempel" data-farbe="#e0b45c" data-kat="arcade" data-bilder="[[&quot;bilder/schaedeltempel-1.webp?v=9d228198&quot;, &quot;&quot;], [&quot;bilder/schaedeltempel-2.webp?v=095b8d26&quot;, &quot;&quot;], [&quot;bilder/schaedeltempel-3.webp?v=1f33e38e&quot;, &quot;&quot;], [&quot;bilder/schaedeltempel-4.webp?v=a7e6cd76&quot;, &quot;&quot;]]">
+ <img src="bilder/schaedeltempel-1.webp?v=9d228198" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Schädel&shy;tempel</h2><p>Verlassene Ruine, steinerner Wächter: Sprenge die Kette, bevor der Drachenschädel den Schlund erreicht. Classic und Infinity, vier Karten, sechs Fähigkeiten und Seed-Codes.</p><p class="braucht">Am PC und auf dem Handy. Maus oder Touch.</p></div>
 </a>
-<a class="spiel" href="../digger/" data-name="Digger vs Bomber" data-farbe="#ff9c10">
- <img src="bilder/digger-wiese.webp" alt="">
- <img src="bilder/digger-diamanten.webp" alt="">
- <img src="bilder/digger-schnee.webp" alt="">
- <img src="bilder/digger-wueste.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Digger vs Bomber</h2>
-  <p>Graben, Diamanten sammeln, Felsen und Bomben: 60 Level in sechs Welten und ein Baukasten für eigene Level zum Teilen.</p>
-  <p class="braucht">Am PC und auf dem Handy. Tastatur, Gamepad oder Touch.</p>
- </div>
+<a class="spiel" href="../digger/" data-name="Digger vs Bomber" data-farbe="#ff9c10" data-kat="arcade" data-bilder="[[&quot;bilder/digger-wiese.webp?v=054164a9&quot;, &quot;&quot;], [&quot;bilder/digger-diamanten.webp?v=515aa4eb&quot;, &quot;&quot;], [&quot;bilder/digger-schnee.webp?v=20610974&quot;, &quot;&quot;], [&quot;bilder/digger-wueste.webp?v=cb8e61af&quot;, &quot;&quot;]]">
+ <img src="bilder/digger-wiese.webp?v=054164a9" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Digger vs Bomber</h2><p>Graben, Diamanten sammeln, Felsen und Bomben: 60 Level in sechs Welten und ein Baukasten für eigene Level zum Teilen.</p><p class="braucht">Am PC und auf dem Handy. Tastatur, Gamepad oder Touch.</p></div>
 </a>
-
-<a class="spiel" href="../100games/" data-name="100 Games" data-farbe="#8b6cff">
- <img src="bilder/100games-kueken.webp" alt="">
- <img src="bilder/100games-schach.webp" alt="" style="object-position:82% 50%">
- <img src="bilder/100games-loch.webp" alt="">
- <img src="bilder/100games-solitaire.webp" alt="" style="object-position:82% 50%">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>100 Games</h2>
-  <p>Eine wachsende Sammlung: Chick Rescue, Chess, Sinkhole, Solitaire und mehr, mit Skins und Freunde-Wertung.</p>
-  <p class="braucht">Am PC und auf dem Handy. Schon 16 Spiele, weitere folgen.</p>
- </div>
+<a class="spiel" href="../stapelfehde/" data-name="Stapelfehde" data-farbe="#e0a33c" data-kat="karten" data-bilder="[[&quot;bilder/stapelfehde-1.webp?v=bc4c240e&quot;, &quot;&quot;], [&quot;bilder/stapelfehde-2.webp?v=906b197d&quot;, &quot;&quot;], [&quot;bilder/stapelfehde-3.webp?v=f4588216&quot;, &quot;&quot;], [&quot;bilder/stapelfehde-4.webp?v=77b700b2&quot;, &quot;&quot;]]">
+ <img src="bilder/stapelfehde-1.webp?v=bc4c240e" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Stapelfehde</h2><p>Einkaufen, stapeln, kämpfen lassen: 60 Gegenstände, zehn Charaktere und acht Türme, von denen einer stehen bleibt. Allein oder mit Freunden.</p><p class="braucht">Am PC und auf dem Handy. Maus oder Touch.</p></div>
 </a>
-
-<a class="spiel" href="../schaedeltempel/" data-name="Schädeltempel" data-farbe="#e0b45c">
- <img src="bilder/schaedeltempel-1.webp" alt="">
- <img src="bilder/schaedeltempel-2.webp" alt="">
- <img src="bilder/schaedeltempel-3.webp" alt="">
- <img src="bilder/schaedeltempel-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Schädel&shy;tempel</h2>
-  <p>Verlassene Ruine, steinerner Wächter: Sprenge die Kette, bevor der Drachenschädel den Schlund erreicht. Classic und Infinity, vier Karten, sechs Fähigkeiten und Seed-Codes.</p>
-  <p class="braucht">Am PC und auf dem Handy. Maus oder Touch.</p>
- </div>
+<a class="spiel" href="../letzte-karte/" data-name="Letzte Karte" data-farbe="#ffc93c" data-kat="karten" data-bilder="[[&quot;bilder/letzte-karte-1.webp?v=b4d3a4d8&quot;, &quot;&quot;], [&quot;bilder/letzte-karte-2.webp?v=1b39aa5b&quot;, &quot;&quot;], [&quot;bilder/letzte-karte-3.webp?v=8867e2a6&quot;, &quot;&quot;], [&quot;bilder/letzte-karte-4.webp?v=830786e7&quot;, &quot;&quot;]]">
+ <img src="bilder/letzte-karte-1.webp?v=b4d3a4d8" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Letzte Karte</h2><p>Ablegen, Farben wünschen, Freunde ärgern: das Kartenspiel mit einstellbaren Hausregeln, zwölf Zusatzkarten, bis zu acht Farben und acht Spieltischen. Zwei bis acht Leute.</p><p class="braucht">Am PC und auf dem Handy. Allein gegen Bots oder mit Freunden.</p></div>
 </a>
-
-<a class="spiel" href="../ideenlabor/" data-name="Ideenlabor" data-farbe="#46c2a8">
- <img src="bilder/ideenlabor-1.webp" alt="">
- <img src="bilder/ideenlabor-2.webp" alt="">
- <img src="bilder/ideenlabor-3.webp" alt="">
- <img src="bilder/ideenlabor-4.webp" alt="">
- <span class="haken">Ausgewählt</span>
- <div class="text">
-  <h2>Ideen&shy;labor</h2>
-  <p>Über hundert kleine Spielideen zum Ausprobieren, auch Tower Defense und Survivor. Jede dauert wenige Minuten und nennt drei Spiele, die daraus werden könnten.</p>
-  <p class="braucht">Am PC und auf dem Handy. Einige auch zu zweit an einer Tastatur.</p>
- </div>
+</section>
+<h3>Zum Reinschauen: Ideen und Sammlungen</h3>
+<section class="raster neben">
+<a class="spiel" href="../100games/" data-name="100 Games" data-farbe="#8b6cff" data-kat="neben" data-bilder="[[&quot;bilder/100games-schach.webp?v=e1408629&quot;, &quot;object-position:82% 50%&quot;], [&quot;bilder/100games-loch.webp?v=aa54a203&quot;, &quot;&quot;], [&quot;bilder/100games-solitaire.webp?v=120746db&quot;, &quot;object-position:82% 50%&quot;]]">
+ <img src="bilder/100games-schach.webp?v=e1408629" alt="" style="object-position:82% 50%" loading="lazy" decoding="async">
+ <div class="text"><h2>100 Games</h2><p>Eine wachsende Sammlung: Chess, Sinkhole, Solitaire und mehr, mit Skins und Freunde-Wertung.</p><p class="braucht">Am PC und auf dem Handy. 15 Spiele, weitere folgen.</p></div>
 </a>
-
+<a class="spiel" href="../ideenlabor/" data-name="Ideenlabor" data-farbe="#46c2a8" data-kat="neben" data-bilder="[[&quot;bilder/ideenlabor-1.webp?v=74928c12&quot;, &quot;&quot;], [&quot;bilder/ideenlabor-2.webp?v=b2e455ae&quot;, &quot;&quot;], [&quot;bilder/ideenlabor-3.webp?v=4ad93dbf&quot;, &quot;&quot;], [&quot;bilder/ideenlabor-4.webp?v=08bc4adb&quot;, &quot;&quot;]]">
+ <img src="bilder/ideenlabor-1.webp?v=74928c12" alt="" loading="lazy" decoding="async">
+ <div class="text"><h2>Ideen&shy;labor</h2><p>Über hundert kleine Spielideen zum Ausprobieren, auch Tower Defense und Survivor. Jede dauert wenige Minuten und nennt drei Spiele, die daraus werden könnten.</p><p class="braucht">Am PC und auf dem Handy. Einige auch zu zweit an einer Tastatur.</p></div>
+</a>
+</section>
 </main>
-<footer>
- <a id="start" href="../edge-runner/">Spiel starten</a>
- <span id="wahl" aria-live="polite">Gewählt: <b>Edge Runner</b></span>
-</footer>
 <dialog id="fenster" aria-labelledby="ftitel">
  <div class="fkopf"><h2 id="ftitel">Freunde</h2><button type="button" id="zu" autofocus>Schließen</button></div>
  <div id="fbox"></div>
@@ -558,29 +479,41 @@ return {
 <script>
 // Erst wählen, dann starten. Doppelklick oder Enter auf der gewählten Kachel startet direkt.
 const spiele = [...document.querySelectorAll('.spiel')], start = document.getElementById('start');
+const szene = document.querySelectorAll('#szene img'), punkte = document.getElementById('punkte'), infos = document.getElementById('infos');
+let an = null, bilder = [], nr = 0, vorn = 0, uhr = 0;
+// Vorführszene: die Bilder des gewählten Spiels nacheinander. Geladen wird nur, was gerade zu sehen ist.
+function bild(i) {
+  nr = i % bilder.length; vorn ^= 1;
+  const neu = szene[vorn], alt = szene[vorn ^ 1], [quelle, stil] = bilder[nr];
+  neu.classList.remove('da'); neu.style.cssText = stil; neu.src = quelle; void neu.offsetWidth; neu.classList.add('da'); alt.classList.remove('da');
+  [...punkte.children].forEach((p, j) => p.classList.toggle('da', j === nr));
+}
 function waehle(s) {
+  an = s;
   spiele.forEach(x => { x.classList.toggle('an', x === s); x.setAttribute('aria-current', x === s); });
-  start.href = s.getAttribute('href');
-  document.querySelector('#wahl b').textContent = s.dataset.name;
   document.documentElement.style.setProperty('--akzent', s.dataset.farbe);
-  try { localStorage.setItem('playtests.wahl', s.dataset.name); } catch { }
+  const [h, p, b] = infos.querySelectorAll('h2, p');
+  h.textContent = s.dataset.name; p.textContent = s.querySelector('p').textContent; b.textContent = s.querySelector('.braucht').textContent;
+  start.href = s.getAttribute('href'); szene[0].alt = szene[1].alt = '';
+  bilder = JSON.parse(s.dataset.bilder);
+  punkte.replaceChildren(...bilder.map(() => document.createElement('i')));
+  bild(0); clearInterval(uhr);
+  if (bilder.length > 1) uhr = setInterval(() => { if (!document.hidden) bild(nr + 1); }, 4500);
 }
-for (const s of spiele) {
-  s.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // neuer Tab bleibt möglich
-    if (!s.classList.contains('an') || e.detail === 1) { e.preventDefault(); waehle(s); }
-  });
-  s.addEventListener('dblclick', () => location.href = s.href);
-}
-addEventListener('keydown', e => {
-  if (fenster.open) return; // Tasten im Freunde-Fenster steuern die Kacheln nicht
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const i = spiele.findIndex(s => s.classList.contains('an'));
-  const s = spiele[(i + (e.key === 'ArrowRight' ? 1 : spiele.length - 1)) % spiele.length];
-  waehle(s); s.focus();
-});
-let gemerkt = ''; try { gemerkt = localStorage.getItem('playtests.wahl'); } catch { }
-waehle(spiele.find(s => s.dataset.name === gemerkt) || spiele[0]);
+spiele.forEach(s => s.addEventListener('click', e => {
+  if (s === an || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); waehle(s); document.getElementById('buehne').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}));
+document.getElementById('szene').addEventListener('click', () => location.href = start.href);
+const tabs = [...document.querySelectorAll('#tabs button')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.setAttribute('aria-pressed', x === t));
+  const passt = spiele.filter(s => s.dataset.kat !== 'neben');
+  passt.forEach(s => s.hidden = t.dataset.kat !== 'alle' && s.dataset.kat !== t.dataset.kat);
+  waehle(passt.find(s => !s.hidden));
+}));
+waehle(spiele[0]);
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { });
 
 // Freunde-Fenster. Der eigene Name liegt in einem eigenen kleinen Speicher, die Liste verwaltet allein der Baustein.
 const fenster = document.getElementById('fenster'), info = document.getElementById('info');
